@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gobernanza Hidro-Urbana en Piura Metropolitana (2026–2036) — Grupo 5</title>
+
+  <!-- Google Fonts con fallbacks limpios offline en styles.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Reveal.js v5.1.0 local (100 % portable offline) -->
+  <link rel="stylesheet" href="./vendor/reveal/reset.css" />
+  <link rel="stylesheet" href="./vendor/reveal/reveal.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Textura sutil de curvas topográficas SVG -->
+  <div class="topo-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <g stroke="#0F3D5E" stroke-width="1.2">
+        <path d="M-80 180 C 180 120, 320 260, 580 200 C 840 140, 1020 40, 1520 140" />
+        <path d="M-80 245 C 200 180, 360 320, 620 250 C 880 180, 1080 110, 1520 210" />
+        <path d="M-80 315 C 240 260, 410 385, 670 315 C 930 245, 1140 190, 1520 290" />
+        <path d="M-80 420 C 260 380, 440 490, 740 420 C 1020 355, 1180 340, 1520 410" />
+        <path d="M-80 540 C 210 510, 460 610, 790 535 C 1090 465, 1240 480, 1520 560" />
+        <path d="M-80 660 C 250 630, 500 720, 840 650 C 1140 590, 1290 610, 1520 700" />
+        <path d="M-80 780 C 290 740, 540 830, 890 770 C 1180 720, 1320 760, 1520 830" />
+        <ellipse cx="1180" cy="210" rx="180" ry="70" />
+        <ellipse cx="1180" cy="210" rx="115" ry="42" />
+        <ellipse cx="220" cy="690" rx="210" ry="85" />
+        <ellipse cx="220" cy="690" rx="130" ry="50" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ======================================================================
+       DECK REVEAL.JS — 9 SLIDES EXACTOS (1280×720)
+       ====================================================================== -->
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ==================================================================
+           SLIDE 1 · RESUMEN EJECUTIVO (Expositor 1 · 0:00 – 1:05)
+           ================================================================== -->
+      <section data-slide="1" data-block="Bloque 1 · Diagnóstico" data-speaker="Expositor 1" data-transition="fade">
+        <div class="inst-strip anim-item anim-d1">
+          <span>UNMSM · Escuela Profesional de Ciencia Política · Gestión Urbana y del Territorio 2026-II · Grupo 5</span>
+          <span class="inst-pill">Asesoría ante la Municipalidad Provincial de Piura</span>
+        </div>
+
+        <div class="slide-header anim-item anim-d2">
+          <div class="slide-kicker aquifer"><span class="dot"></span>01 · Resumen Ejecutivo</div>
+          <h1 class="slide-title hero">Piura no enfrenta solo escasez física: enfrenta una fractura de gobernanza hidro-urbana (2026–2036).</h1>
+        </div>
+
+        <div class="s1-grid">
+          <div class="s1-pillars">
+            <div class="card pillar-card anim-item anim-d2">
+              <span class="pillar-tag">Territorio focalizado</span>
+              <div class="pillar-heading">Piura, Castilla y Veintiséis de Octubre</div>
+              <div class="pillar-text">Concentran el avance periférico sobre el acuífero confinado del Medio y Bajo Piura y las mayores cuencas ciegas.</div>
+            </div>
+
+            <div class="card pillar-card cyan anim-item anim-d3">
+              <span class="pillar-tag">Propuesta factible en 3 frentes</span>
+              <div class="pillar-heading">Palancas legales ya vigentes</div>
+              <div class="pillar-text">Plan Metropolitano vinculante, filtro único de EPS Grau con el OTASS, Recepción Municipal y control concurrente.</div>
+            </div>
+
+            <div class="card pillar-card wetland anim-item anim-d4">
+              <span class="pillar-tag">Presupuesto honesto de gestión</span>
+              <div class="pillar-heading">S/ 3.95 millones sin tocar la caja de EPS Grau</div>
+              <div class="pillar-text">Cada pozo privado lo asume la inmobiliaria; las obras troncales las financia el Ministerio de Vivienda.</div>
+            </div>
+          </div>
+
+          <div class="s1-kpis">
+            <div class="card kpi-card anim-item anim-d2">
+              <div class="kpi-label">Dependencia subterránea</div>
+              <div class="kpi-value"><span class="kpi-count" data-target="60">60</span><span class="kpi-unit"> %</span></div>
+              <div class="kpi-sub">Demanda cubierta por pozos con caudales reducidos a menos de la mitad.</div>
+              <div class="kpi-source">Gobierno Regional Piura, 2023; MPP, 2026a</div>
+            </div>
+
+            <div class="card kpi-card alert anim-item anim-d3">
+              <div class="kpi-label">Agua no facturada</div>
+              <div class="kpi-value">&gt;<span class="kpi-count" data-target="60">60</span><span class="kpi-unit"> %</span></div>
+              <div class="kpi-sub">Pérdida mensual de <strong>S/ 4 a 5 millones</strong> en una EPS Grau en concurso.</div>
+              <div class="kpi-source">SUNASS, 2026a; Redacción Correo, 2026</div>
+            </div>
+
+            <div class="card kpi-card cyan anim-item anim-d4">
+              <div class="kpi-label">Continuidad 24 horas</div>
+              <div class="kpi-value"><span class="kpi-count" data-target="15">15</span><span class="kpi-unit"> %</span></div>
+              <div class="kpi-sub">Población regional con agua continua (promedio diario de 12 horas).</div>
+              <div class="kpi-source">Espinoza, 2026; MPP, 2026a</div>
+            </div>
+
+            <div class="card kpi-card alert anim-item anim-d5">
+              <div class="kpi-label">Exposición ante El Niño</div>
+              <div class="kpi-value"><span class="kpi-count" data-target="37">37</span> <span class="kpi-unit">/ 78</span></div>
+              <div class="kpi-sub"><strong>37</strong> infraestructuras críticas y <strong>78</strong> cuencas ciegas en riesgo directo.</div>
+              <div class="kpi-source">SUNASS, 2026c (fondo &gt;S/ 32.2 millones)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 2 · DELIMITACIÓN Y DIAGNÓSTICO TERRITORIAL (Expositor 1)
+           ================================================================== -->
+      <section data-slide="2" data-block="Bloque 1 · Diagnóstico" data-speaker="Expositor 1" data-transition="slide">
+        <div class="s2-top-bar anim-item anim-d1">
+          <div>
+            <div class="slide-kicker alert"><span class="dot"></span>02 · Delimitación y Diagnóstico Territorial</div>
+            <h2 class="slide-title">Dos fuentes al límite, una empresa concursada y expansión sin respaldo hídrico.</h2>
+          </div>
+          <div class="tab-switch" role="tablist" aria-label="Vistas de diagnóstico">
+            <button class="tab-btn active" data-s2-tab="map" role="tab" aria-selected="true">A · Mapa Territorial</button>
+            <button class="tab-btn" data-s2-tab="xray" role="tab" aria-selected="false">B · Radiografía del Sistema</button>
+          </div>
+        </div>
+
+        <!-- PESTAÑA A: MAPA TERRITORIAL INTERACTIVO -->
+        <div class="s2-pane s2-map-layout active" id="s2-pane-map">
+          <div class="card map-stage anim-item anim-d2">
+            <svg viewBox="0 0 680 460" aria-label="Mapa territorial interactivo de Piura Metropolitana">
+              <defs>
+                <pattern id="aquiferHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <line x1="0" y1="0" x2="0" y2="12" stroke="#0E7490" stroke-width="1" stroke-opacity="0.16" />
+                </pattern>
+              </defs>
+
+              <!-- Acuífero confinado de fondo -->
+              <polygon points="105,30 570,40 600,405 110,410" fill="url(#aquiferHatch)" stroke="#0E7490" stroke-opacity="0.22" stroke-dasharray="5,5" />
+              <text x="454" y="50" font-size="10.5" font-weight="700" fill="#0E7490" opacity="0.78">ACUÍFERO MEDIO Y BAJO PIURA</text>
+
+              <!-- Catacaos (borde de referencia del PDM) -->
+              <polygon points="165,332 375,338 408,410 205,412" fill="#E8E4DA" fill-opacity="0.65" stroke="#82919E" stroke-width="1.6" stroke-dasharray="6,4" />
+              <text x="278" y="382" font-size="12" font-weight="600" fill="#52606D" font-style="italic">Catacaos (borde de referencia PDM)</text>
+
+              <!-- Veintiséis de Octubre -->
+              <polygon points="95,120 265,132 255,328 110,312" fill="#FDECE6" fill-opacity="0.75" stroke="#C84B31" stroke-width="1.8" />
+              <text x="122" y="156" font-size="13" font-weight="700" fill="#9A3412">VEINTISÉIS</text>
+              <text x="122" y="172" font-size="13" font-weight="700" fill="#9A3412">DE OCTUBRE</text>
+
+              <!-- Piura -->
+              <polygon points="265,48 442,60 390,340 255,328" fill="#E5EFF6" fill-opacity="0.78" stroke="#0F3D5E" stroke-width="1.8" />
+              <text x="315" y="218" font-size="14" font-weight="700" fill="#0F3D5E">PIURA</text>
+
+              <!-- Castilla -->
+              <polygon points="442,78 595,85 572,332 390,340" fill="#E6F3EC" fill-opacity="0.78" stroke="#2D6A4F" stroke-width="1.8" />
+              <text x="468" y="216" font-size="14" font-weight="700" fill="#2D6A4F">CASTILLA</text>
+
+              <!-- Río Piura -->
+              <path d="M460,24 C432,120 402,225 362,330 C338,386 300,420 272,445" fill="none" stroke="#0E7490" stroke-width="6.5" stroke-linecap="round" opacity="0.88" />
+              <text x="394" y="315" font-size="11.5" font-weight="700" fill="#0E7490" transform="rotate(-64 394 315)">Río Piura</text>
+
+              <!-- Corredor Los Ejidos - Av. Chulucanas -->
+              <path d="M180,235 Q315,152 448,80" fill="none" stroke="#C84B31" stroke-width="3.2" stroke-dasharray="8,5" />
+              <text x="278" y="135" font-size="11" font-weight="700" fill="#C84B31" transform="rotate(-28 278 135)">Corredor Los Ejidos – Av. Chulucanas</text>
+
+              <!-- Clústeres sutiles de 78 cuencas ciegas -->
+              <circle cx="205" cy="195" r="24" fill="#C84B31" fill-opacity="0.16" stroke="#C84B31" stroke-opacity="0.45" />
+              <circle cx="340" cy="265" r="26" fill="#C84B31" fill-opacity="0.16" stroke="#C84B31" stroke-opacity="0.45" />
+              <circle cx="480" cy="265" r="24" fill="#C84B31" fill-opacity="0.16" stroke="#C84B31" stroke-opacity="0.45" />
+
+              <!-- Etiqueta Presa Los Ejidos y Planta Curumuy -->
+              <rect x="34" y="26" width="214" height="44" rx="8" fill="#FFFFFF" stroke="#0E7490" stroke-width="1.2" />
+              <text x="46" y="45" font-size="11" font-weight="700" fill="#0F3D5E">Planta Curumuy (40 % · 600 l/s)</text>
+              <text x="46" y="60" font-size="10.2" fill="#52606D">y Reservorio Poechos (651 M m³ sed.)</text>
+              <line x1="248" y1="48" x2="432" y2="90" stroke="#0E7490" stroke-width="1.2" stroke-dasharray="3,3" />
+
+              <!-- 4 NODOS INTERACTIVOS CLICABLES -->
+              <!-- Nodo 1: Ciudad del Sol / Corredor -->
+              <g class="map-node active" data-map-node="1" tabindex="0">
+                <circle class="pulse-ring" cx="215" cy="215" r="14" fill="none" stroke="#C84B31" stroke-width="2" />
+                <circle cx="215" cy="215" r="13" fill="#C84B31" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="215" y="219" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">1</text>
+              </g>
+
+              <!-- Nodo 2: Ejidos de Huan -->
+              <g class="map-node" data-map-node="2" tabindex="0">
+                <circle class="pulse-ring" cx="445" cy="78" r="14" fill="none" stroke="#C84B31" stroke-width="2" />
+                <circle cx="445" cy="78" r="13" fill="#C84B31" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="445" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">2</text>
+              </g>
+
+              <!-- Nodo 3: Ollanta Humala Tasso -->
+              <g class="map-node" data-map-node="3" tabindex="0">
+                <circle class="pulse-ring" cx="272" cy="175" r="14" fill="none" stroke="#C84B31" stroke-width="2" />
+                <circle cx="272" cy="175" r="13" fill="#C84B31" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="272" y="179" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">3</text>
+              </g>
+
+              <!-- Nodo 4: Humedal Santa Julia y 78 cuencas ciegas -->
+              <g class="map-node" data-map-node="4" tabindex="0">
+                <circle class="pulse-ring" cx="182" cy="282" r="14" fill="none" stroke="#2D6A4F" stroke-width="2" />
+                <circle cx="182" cy="282" r="13" fill="#2D6A4F" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="182" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">4</text>
+              </g>
+
+              <!-- Leyenda inferior limpia sin solapamiento -->
+              <rect x="12" y="424" width="656" height="30" rx="8" fill="#FFFFFF" fill-opacity="0.92" stroke="#E2DDD2" stroke-width="1" />
+              <g transform="translate(24, 433)">
+                <circle cx="8" cy="6" r="5" fill="#C84B31" />
+                <text x="18" y="10" font-size="10.4" fill="#52606D">Nodos de conflicto y captura</text>
+                <circle cx="195" cy="6" r="5" fill="#2D6A4F" />
+                <text x="205" y="10" font-size="10.4" fill="#52606D">Humedal Santa Julia y drenaje pluvial</text>
+                <text x="448" y="10" font-size="10.4" font-weight="700" fill="#0F3D5E">Clic en 1–4 para inspeccionar</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="s2-sidebar anim-item anim-d3">
+            <div class="node-pills">
+              <button class="node-pill active" data-map-node="1">
+                <span class="np-num">NODO 01</span>
+                <span class="np-name">Ciudad del Sol y corredor</span>
+              </button>
+              <button class="node-pill" data-map-node="2">
+                <span class="np-num">NODO 02</span>
+                <span class="np-name">Ejidos de Huan</span>
+              </button>
+              <button class="node-pill" data-map-node="3">
+                <span class="np-num">NODO 03</span>
+                <span class="np-name">Ollanta Humala Tasso</span>
+              </button>
+              <button class="node-pill wetland" data-map-node="4">
+                <span class="np-num">NODO 04</span>
+                <span class="np-name">78 cuencas y Santa Julia</span>
+              </button>
+            </div>
+
+            <div class="card node-detail-card" id="map-node-detail">
+              <div>
+                <span class="nd-badge" id="nd-badge">Incumplimiento inmobiliario</span>
+                <div class="nd-title" id="nd-title">Corredor Los Ejidos – Av. Chulucanas y Ciudad del Sol</div>
+                <div class="nd-metric" id="nd-metric">&gt;4 años sin pozo exigido desde 2017</div>
+                <div class="nd-desc" id="nd-desc">Se entregaron 6 torres (500 familias, rumbo a 22) sin ejecutar la fuente propia, generando agua turbia y sanción apelada de INDECOPI Piura (Res. N.° 710-2025).</div>
+              </div>
+              <div class="nd-source" id="nd-source">Fuente: Norte Sostenible (2026); Zapata Ruiz (2024).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA B: RADIOGRAFÍA DEL SISTEMA (CORTE SVG) -->
+        <div class="s2-pane s2-xray-layout" id="s2-pane-xray">
+          <div class="card xray-canvas">
+            <svg viewBox="0 0 1120 305" aria-label="Radiografía del sistema hidro-urbano de Piura Metropolitana">
+              <!-- Bloque Fuente Superficial -->
+              <rect x="18" y="20" width="320" height="122" rx="12" fill="#E6F4F7" stroke="#0E7490" stroke-width="1.6" />
+              <text x="36" y="45" font-size="12" font-weight="700" fill="#0E7490">FUENTE SUPERFICIAL · 40 % OFERTA</text>
+              <text x="36" y="72" font-size="18" font-weight="700" fill="#0F3D5E">Poechos y Planta Curumuy</text>
+              <text x="36" y="96" font-size="13" fill="#C84B31" font-weight="700">651 millones de m³ de sedimentos</text>
+              <text x="36" y="116" font-size="12.5" fill="#1F2933">Solo 349 M m³ útiles · Curumuy produce 600 l/s</text>
+
+              <!-- Bloque Fuente Subterránea -->
+              <rect x="18" y="162" width="320" height="122" rx="12" fill="#E8F0F6" stroke="#0F3D5E" stroke-width="1.6" />
+              <text x="36" y="187" font-size="12" font-weight="700" fill="#0F3D5E">FUENTE SUBTERRÁNEA · 60 % OFERTA</text>
+              <text x="36" y="214" font-size="18" font-weight="700" fill="#0F3D5E">Acuífero Formación Zapallal</text>
+              <text x="36" y="238" font-size="13" fill="#C84B31" font-weight="700">Caudal cayó de 60–120 a 15–60 l/s</text>
+              <text x="36" y="258" font-size="12.5" fill="#1F2933">28 pozos activos · 89 % excede cloruros</text>
+
+              <!-- Flechas hacia operador -->
+              <path d="M338,81 C395,81 395,152 448,152" fill="none" stroke="#0E7490" stroke-width="3" stroke-dasharray="6,4" />
+              <path d="M338,223 C395,223 395,152 448,152" fill="none" stroke="#0F3D5E" stroke-width="3" stroke-dasharray="6,4" />
+              <polygon points="444,145 458,152 444,159" fill="#0F3D5E" />
+
+              <!-- Bloque Central EPS Grau -->
+              <rect x="460" y="64" width="275" height="176" rx="14" fill="#FCECE8" stroke="#C84B31" stroke-width="2" />
+              <text x="597" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C84B31">OPERADOR EN CONCURSO (2000–2034)</text>
+              <text x="597" y="120" text-anchor="middle" font-size="20" font-weight="700" fill="#0F3D5E">EPS Grau · OTASS</text>
+              <text x="597" y="156" text-anchor="middle" font-size="30" font-weight="700" fill="#C84B31" font-family="JetBrains Mono, monospace">&gt;60 % pérdidas</text>
+              <text x="597" y="184" text-anchor="middle" font-size="12.5" fill="#1F2933">S/ 4–5 millones perdidos cada mes</text>
+              <text x="597" y="206" text-anchor="middle" font-size="12" fill="#52606D">Producción 1,500 l/s · Directiva 2023 vencida</text>
+
+              <!-- Flecha hacia ciudad -->
+              <line x1="735" y1="152" x2="800" y2="152" stroke="#C84B31" stroke-width="3" />
+              <polygon points="796,145 810,152 796,159" fill="#C84B31" />
+
+              <!-- Bloque Ciudad / Consecuencias -->
+              <rect x="812" y="42" width="290" height="220" rx="14" fill="#FFFFFF" stroke="#0F3D5E" stroke-width="1.6" />
+              <text x="832" y="70" font-size="11.5" font-weight="700" fill="#0F3D5E">IMPACTO EN LOS HOGARES</text>
+              <text x="832" y="102" font-size="14" font-weight="700" fill="#C84B31">• Racionamiento promedio de 12 h</text>
+              <text x="832" y="128" font-size="13" fill="#1F2933">Solo 15 % tiene servicio continuo 24 h.</text>
+              <text x="832" y="160" font-size="14" font-weight="700" fill="#C84B31">• Déficit de conexiones</text>
+              <text x="832" y="184" font-size="13" fill="#1F2933">30 % en agua y 37 % en alcantarillado.</text>
+              <text x="832" y="216" font-size="14" font-weight="700" fill="#0F3D5E">• 14 conflictos regionales activos</text>
+              <text x="832" y="240" font-size="13" fill="#1F2933">Dependencia de cisternas y pilones.</text>
+            </svg>
+          </div>
+
+          <div class="xray-strip">
+            <div class="card xray-stat">
+              <div class="xs-val">Hasta 900 l/s</div>
+              <div class="xs-lbl">Déficit de producción metropolitana</div>
+              <div class="xs-note">Frente a 1,500 l/s de oferta actual (Espinoza, 2026)</div>
+            </div>
+            <div class="card xray-stat">
+              <div class="xs-val">~S/ 300 millones</div>
+              <div class="xs-lbl">Deuda concursal de EPS Grau</div>
+              <div class="xs-note">Sin fondos propios de inversión («Manuel Irigoyen», 2026)</div>
+            </div>
+            <div class="card xray-stat cyan">
+              <div class="xs-val">7,384 usuarios</div>
+              <div class="xs-lbl">Orientaciones en SUNASS (2026-I)</div>
+              <div class="xs-note">El doble que 2025: 61 % comerciales y 31 % operacionales</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 3 · ACTORES, INTERESES Y RELACIONES DE PODER (Expositor 1)
+           ================================================================== -->
+      <section data-slide="3" data-block="Bloque 1 · Diagnóstico" data-speaker="Expositor 1" data-transition="slide">
+        <div class="slide-header anim-item anim-d1">
+          <div class="slide-kicker alert"><span class="dot"></span>03 · Actores, Intereses y Relaciones de Poder</div>
+          <h2 class="slide-title">Quién facilita, quién bloquea y por qué los convenios voluntarios no bastan.</h2>
+        </div>
+
+        <div class="s3-grid">
+          <div class="card power-board anim-item anim-d2">
+            <div class="power-matrix" id="power-matrix">
+              <div class="power-mid-h"></div>
+              <div class="power-mid-v"></div>
+              <span class="quad-lbl tl">Alto veto · Fricción / Bloqueo</span>
+              <span class="quad-lbl tr">Alto poder · Coalición impulsora</span>
+              <span class="quad-lbl bl">Tensión social condicional</span>
+              <span class="quad-lbl br">Árbitros legales y respaldo</span>
+
+              <span class="axis-y-label">Poder de veto real ↑</span>
+              <span class="axis-x-label">Alineamiento con la reforma →</span>
+
+              <!-- Bloqueadores / Fricción (Terracota) -->
+              <button class="actor-bubble bloqueador active" data-actor="distritos" style="left: 25%; top: 22%;">Distritos (Castilla y 26 Oct.)</button>
+              <button class="actor-bubble bloqueador" data-actor="inmobiliarias" style="left: 19%; top: 38%;">Inmobiliarias</button>
+              <button class="actor-bubble bloqueador" data-actor="asentamientos" style="left: 26%; top: 71%;">40 Asentamientos</button>
+
+              <!-- Impulsores (Verde / Cian) -->
+              <button class="actor-bubble impulsor" data-actor="mpp" style="left: 80%; top: 18%;">MPP (PDM 2026)</button>
+              <button class="actor-bubble impulsor" data-actor="eps" style="left: 74%; top: 34%;">EPS Grau · OTASS</button>
+              <button class="actor-bubble impulsor-cyan" data-actor="sunass" style="left: 84%; top: 58%;">SUNASS</button>
+              <button class="actor-bubble impulsor-cyan" data-actor="defensoria" style="left: 78%; top: 76%;">Defensoría</button>
+
+              <!-- Árbitros legales (Azul acuífero) -->
+              <button class="actor-bubble arbitro" data-actor="ana" style="left: 56%; top: 26%;">ANA</button>
+              <button class="actor-bubble arbitro" data-actor="sunarp" style="left: 52%; top: 44%;">SUNARP</button>
+              <button class="actor-bubble arbitro" data-actor="contraloria" style="left: 61%; top: 64%;">Contraloría</button>
+              <button class="actor-bubble arbitro" data-actor="mvcs" style="left: 56%; top: 82%;">MVCS</button>
+            </div>
+
+            <div class="power-legend">
+              <span><i style="background: var(--wetland);"></i>Impulsores clave</span>
+              <span><i style="background: var(--alert);"></i>Fricción o veto</span>
+              <span><i style="background: var(--aquifer);"></i>Árbitros legales</span>
+              <span style="color: var(--aquifer);">Clic en cada actor para inspeccionar</span>
+            </div>
+          </div>
+
+          <div class="card actor-inspector anim-item anim-d3" id="actor-inspector">
+            <div>
+              <span class="ai-role" id="ai-role">Fricción · Arbitraje regulatorio</span>
+              <div class="ai-name" id="ai-name">Municipalidades de Castilla y Veintiséis de Octubre</div>
+              <div class="ai-rows">
+                <div class="ai-row">
+                  <div class="ai-row-lbl">Interés principal</div>
+                  <div class="ai-row-val" id="ai-interest">Captar inversión inmobiliaria, recaudar licencias y diferenciarse políticamente de la municipalidad provincial.</div>
+                </div>
+                <div class="ai-row">
+                  <div class="ai-row-lbl">Recurso de poder</div>
+                  <div class="ai-row-val" id="ai-power">Otorgan licencias de habilitación y Recepción Municipal de Obras bajo la Ley N.° 29090.</div>
+                </div>
+                <div class="ai-row">
+                  <div class="ai-row-lbl">Posición probable</div>
+                  <div class="ai-row-val" id="ai-position">Ambivalentes: un convenio voluntario por sí solo incentiva flexibilizar requisitos locales.</div>
+                </div>
+              </div>
+            </div>
+            <div class="ai-takeaway" id="ai-takeaway">
+              <strong>Respuesta de diseño:</strong> Plan Metropolitano vinculante + filtro sanitario único de EPS Grau y OTASS + control concurrente de Contraloría.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 4 · PROSPECTIVA TERRITORIAL AL 2036 (Expositor 1)
+           ================================================================== -->
+      <section data-slide="4" data-block="Bloque 1 · Diagnóstico" data-speaker="Expositor 1" data-transition="slide">
+        <div class="slide-header anim-item anim-d1">
+          <div class="slide-kicker wetland"><span class="dot"></span>04 · Prospectiva Territorial al 2036</div>
+          <h2 class="slide-title">Tres futuros posibles para Piura Metropolitana en diez años.</h2>
+        </div>
+
+        <div class="scenario-bar anim-item anim-d2">
+          <button class="scen-btn" data-scen="tendencial">
+            <div>
+              <span class="sb-kicker">Escenario 4.1</span>
+              <span class="sb-title">Tendencial · Inercia</span>
+            </div>
+            <span class="sb-dot"></span>
+          </button>
+          <button class="scen-btn" data-scen="critico">
+            <div>
+              <span class="sb-kicker">Escenario 4.2</span>
+              <span class="sb-title">Crítico · El Niño severo</span>
+            </div>
+            <span class="sb-dot"></span>
+          </button>
+          <button class="scen-btn active" data-scen="deseado">
+            <div>
+              <span class="sb-kicker">Escenario 4.3 · Meta</span>
+              <span class="sb-title">Deseado · Factible</span>
+            </div>
+            <span class="sb-dot"></span>
+          </button>
+        </div>
+
+        <div class="card scenario-stage anim-item anim-d3" id="scenario-stage" data-theme="deseado">
+          <div class="scen-meters">
+            <div class="meter-box">
+              <div class="meter-lbl">Agua no facturada (EPS Grau)</div>
+              <div class="meter-val" id="m-anf-val">40 % o menos</div>
+              <div class="meter-track"><div class="meter-fill" id="m-anf-bar" style="width: 38%; background: var(--wetland);"></div></div>
+              <div class="meter-sub" id="m-anf-sub">Baja de 20 puntos: mitad control local, mitad renovación estatal.</div>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-lbl">Infraestructura ante El Niño</div>
+              <div class="meter-val" id="m-fen-val">37/37 protegidas</div>
+              <div class="meter-track"><div class="meter-fill" id="m-fen-bar" style="width: 100%; background: var(--wetland);"></div></div>
+              <div class="meter-sub" id="m-fen-sub">15 % de drenaje sostenible (SUDS) y Humedal Santa Julia blindado.</div>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-lbl">Conflictividad y acceso</div>
+              <div class="meter-val" id="m-soc-val">Reclamos −50 %</div>
+              <div class="meter-track"><div class="meter-fill" id="m-soc-bar" style="width: 88%; background: var(--cyan);"></div></div>
+              <div class="meter-sub" id="m-soc-sub">Fin del pilón único en Ejidos de Huan e integración formal al 2036.</div>
+            </div>
+          </div>
+
+          <div class="scen-bullets">
+            <div>
+              <div class="sb-item-lbl">Factor impulsor clave</div>
+              <div class="sb-item-txt" id="sb-driver">Reforma del Plan Metropolitano, filtro único de EPS Grau con el OTASS, ley de habilitaciones e inversión nacional.</div>
+            </div>
+            <div>
+              <div class="sb-item-lbl">Decisión pública determinante</div>
+              <div class="sb-item-txt" id="sb-decision">Convenio tripartito en dos fases digitales, directiva permanente de fuentes propias y trámite regular ante la ANA.</div>
+            </div>
+            <div>
+              <div class="sb-item-lbl">Resultado territorial al 2036</div>
+              <div class="sb-item-txt" id="sb-outcome">95 % a 100 % de nuevas habilitaciones controladas, salida concursal tras 2034 y resiliencia pluvial gradual.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 5 · PROPUESTA DE GESTIÓN TERRITORIAL (Expositor 2 · 4:45)
+           ================================================================== -->
+      <section data-slide="5" data-block="Bloque 2 · Propuesta" data-speaker="Expositor 2" data-transition="fade">
+        <div class="slide-header anim-item anim-d1">
+          <div class="slide-kicker aquifer"><span class="dot"></span>05 · Propuesta de Gestión Territorial (2026–2036)</div>
+          <h2 class="slide-title">Tres frentes diseñados alrededor de las palancas legales vigentes.</h2>
+        </div>
+
+        <div class="og-banner anim-item anim-d2">
+          <span class="og-pill">Objetivo General 2036</span>
+          <div class="og-text">Articular a la MPP, Castilla, Veintiséis de Octubre, ANA, EPS Grau con OTASS y SUNASS para vincular el crecimiento periférico al acuífero, blindar las 37 infraestructuras ante El Niño, destrabar la periferia y contribuir a bajar pérdidas a 40 % o menos.</div>
+        </div>
+
+        <div class="bento-grid">
+          <div class="card bento-card active anim-item anim-d2" data-bento="1">
+            <div>
+              <div class="bento-head">
+                <span class="bento-num">FRENTE 1 · OE1</span>
+                <span class="bento-hint">Palanca normativa</span>
+              </div>
+              <div class="bento-title">Control hídrico y medición escalonada</div>
+              <ul class="bento-list">
+                <li>Reforma del PDM y directiva permanente de fuentes propias de EPS Grau y OTASS.</li>
+                <li>Cierre en <strong>Recepción Municipal</strong> bajo Ley N.° 29090, respetando SUNARP.</li>
+                <li><strong>«Medidor al nacer en inmobiliarias; servicio primero en asentamientos».</strong></li>
+              </ul>
+            </div>
+            <div class="bento-extra">
+              <strong>Meta 2036:</strong> 95 % a 100 % de habilitaciones controladas y aporte directo a bajar agua no facturada a 40 % o menos.
+            </div>
+          </div>
+
+          <div class="card bento-card f2 anim-item anim-d3" data-bento="2">
+            <div>
+              <div class="bento-head">
+                <span class="bento-num">FRENTE 2 · OE2</span>
+                <span class="bento-hint">Resiliencia climática</span>
+              </div>
+              <div class="bento-title">Blindaje ante El Niño y cuidado del acuífero</div>
+              <ul class="bento-list">
+                <li>Mapa oficial unificado de <strong>78 cuencas ciegas</strong> y <strong>37 infraestructuras</strong> críticas.</li>
+                <li>Exigencia de <strong>15 % de drenaje sostenible (SUDS)</strong> y piezómetro en proyectos nuevos.</li>
+                <li>Protección del <strong>Humedal Santa Julia</strong> y uso del fondo SUNASS (&gt;S/ 32.2 M).</li>
+              </ul>
+            </div>
+            <div class="bento-extra">
+              <strong>Meta 2036:</strong> 100 % de las 37 infraestructuras protegidas y 95 % a 100 % de proyectos con drenaje sostenible y monitoreo.
+            </div>
+          </div>
+
+          <div class="card bento-card f3 anim-item anim-d4" data-bento="3">
+            <div>
+              <div class="bento-head">
+                <span class="bento-num">FRENTE 3 · OE3</span>
+                <span class="bento-hint">Equidad territorial</span>
+              </div>
+              <div class="bento-title">Acceso periférico y gestión de conflictos</div>
+              <ul class="bento-list">
+                <li>Paquete de <strong>S/ 1.15 M</strong> (aportes, Obras por Impuestos y MVCS con OTASS) para última milla.</li>
+                <li>Seguimiento al megaproyecto nacional (CUI N.° 2302373) para Ejidos de Huan y Ollanta Humala.</li>
+                <li>Revisión técnica de la ordenanza de zonas de riesgo en los 40 asentamientos.</li>
+              </ul>
+            </div>
+            <div class="bento-extra">
+              <strong>Meta 2036:</strong> Fin del pilón único al 2031, conexión formal (16–18 h/día) y reclamos SUNASS reducidos a la mitad.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 6 · GOBERNANZA E IMPLEMENTACIÓN (Expositor 2)
+           ================================================================== -->
+      <section data-slide="6" data-block="Bloque 2 · Propuesta" data-speaker="Expositor 2" data-transition="slide">
+        <div class="slide-header anim-item anim-d1">
+          <div class="slide-kicker aquifer"><span class="dot"></span>06 · Gobernanza e Implementación</div>
+          <h2 class="slide-title">Cómo sobrevivir a la transición municipal de enero de 2027.</h2>
+        </div>
+
+        <div class="s6-layout">
+          <!-- Arquitectura de 3 candados institucionales -->
+          <div class="locks-row anim-item anim-d2">
+            <div class="card lock-node">
+              <div class="lock-step">Candado 1 · Filtro duro</div>
+              <div class="lock-title">PDM vinculante + EPS Grau y OTASS</div>
+              <div class="lock-desc">Bloquea factibilidades y conformidades sin pozo aunque un distrito intente relajar licencias.</div>
+            </div>
+            <div class="lock-arrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-5-5 5 5-5 5" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="card lock-node l2">
+              <div class="lock-step">Candado 2 · Control externo</div>
+              <div class="lock-title">Control Concurrente de Contraloría</div>
+              <div class="lock-desc">Vigila comisiones técnicas distritales, audita la directiva de 2023 y acompaña la ejecución de obras.</div>
+            </div>
+            <div class="lock-arrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-5-5 5 5-5 5" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="card lock-node l3">
+              <div class="lock-step">Candado 3 · Trazabilidad y veeduría</div>
+              <div class="lock-title">2 fases digitales + Mesa con Defensoría</div>
+              <div class="lock-desc">Protocolo estatal (2026–2028) hacia Ventanilla Única (2029–2031), con reportes vecinales trimestrales.</div>
+            </div>
+          </div>
+
+          <!-- Línea de tiempo horizontal interactiva (5 hitos) -->
+          <div class="card timeline-panel anim-item anim-d3">
+            <div class="tl-header">
+              <span class="tl-label">Ruta de implementación 2026–2036 · Clic en cada hito</span>
+              <span class="mono" style="font-size: 11.5px; color: var(--cyan); font-weight: 700;">Horizonte concursal EPS Grau: 2034</span>
+            </div>
+
+            <div class="tl-track">
+              <button class="tl-btn" data-tl="0">
+                <span class="tl-year">Dic 2026</span>
+                <span class="tl-tag">Transferencia</span>
+              </button>
+              <button class="tl-btn active" data-tl="1">
+                <span class="tl-year">120 días 2027</span>
+                <span class="tl-tag">Arranque normativo</span>
+              </button>
+              <button class="tl-btn" data-tl="2">
+                <span class="tl-year">2028</span>
+                <span class="tl-tag">Catastro y 15 obras</span>
+              </button>
+              <button class="tl-btn" data-tl="3">
+                <span class="tl-year">2029–2031</span>
+                <span class="tl-tag">Ventanilla y enlaces</span>
+              </button>
+              <button class="tl-btn" data-tl="4">
+                <span class="tl-year">2032–2036</span>
+                <span class="tl-tag">Consolidación</span>
+              </button>
+            </div>
+
+            <div class="tl-detail" id="tl-detail">
+              <div>
+                <div class="tl-detail-title" id="tl-title">Primeros 120 días de la gestión 2027: Blindaje normativo</div>
+                <div class="tl-detail-text" id="tl-text">Firma del convenio marco tripartito, reforma del reglamento del PDM (15 % SUDS y Humedal Santa Julia), directiva permanente de fuentes propias, medidores al nacer e instalación de la mesa vecinal.</div>
+              </div>
+              <div class="tl-detail-resp">
+                <span>Responsables clave</span>
+                <strong id="tl-resp">Nueva MPP, EPS Grau con OTASS, ANA y Defensoría del Pueblo.</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 7 · VIABILIDAD Y SOSTENIBILIDAD (Expositor 2)
+           ================================================================== -->
+      <section data-slide="7" data-block="Bloque 2 · Propuesta" data-speaker="Expositor 2" data-transition="slide">
+        <div class="slide-header anim-item anim-d1">
+          <div class="slide-kicker wetland"><span class="dot"></span>07 · Viabilidad, Presupuesto y Gestión de Riesgos</div>
+          <h2 class="slide-title">S/ 3.95 millones honestos: qué compra este presupuesto y cómo mitiga 5 riesgos.</h2>
+        </div>
+
+        <div class="s7-grid">
+          <!-- Izquierda: Presupuesto apilado interactivo -->
+          <div class="card budget-panel anim-item anim-d2">
+            <div>
+              <div class="bp-top">
+                <span class="bp-lbl">Presupuesto referencial de gestión</span>
+                <span class="bp-total">S/ 3,950,000</span>
+              </div>
+
+              <div class="stacked-bar" aria-label="Distribución porcentual del presupuesto">
+                <button class="sb-seg s1 active" data-budget="0" title="Preinversión y última milla">29.1%</button>
+                <button class="sb-seg s2" data-budget="1" title="Micromedición focalizada">22.8%</button>
+                <button class="sb-seg s3" data-budget="2" title="Cuencas, acuífero y riesgo">21.5%</button>
+                <button class="sb-seg s4" data-budget="3" title="Catastro y protocolo digital">16.5%</button>
+                <button class="sb-seg s5" data-budget="4" title="Gobernanza y mesa vecinal">10.1%</button>
+              </div>
+
+              <div class="budget-rows">
+                <div class="budget-row active" data-budget="0">
+                  <span class="br-dot" style="background:#0F3D5E;"></span>
+                  <span>Preinversión y enlaces de última milla (Ejidos / Ollanta)</span>
+                  <span class="br-amt">S/ 1.15 M</span>
+                </div>
+                <div class="budget-row" data-budget="1">
+                  <span class="br-dot" style="background:#0E7490;"></span>
+                  <span>Micromedición focalizada y catastro comercial</span>
+                  <span class="br-amt">S/ 0.90 M</span>
+                </div>
+                <div class="budget-row" data-budget="2">
+                  <span class="br-dot" style="background:#2D6A4F;"></span>
+                  <span>Mapa de cuencas, red base acuífero y estudios de riesgo</span>
+                  <span class="br-amt">S/ 0.85 M</span>
+                </div>
+                <div class="budget-row" data-budget="3">
+                  <span class="br-dot" style="background:#3B6E8C;"></span>
+                  <span>Catastro de pozos, auditoría 2023 y protocolo digital</span>
+                  <span class="br-amt">S/ 0.65 M</span>
+                </div>
+                <div class="budget-row" data-budget="4">
+                  <span class="br-dot" style="background:#64748B;"></span>
+                  <span>Gobernanza, soporte registral y mesa vecinal</span>
+                  <span class="br-amt">S/ 0.40 M</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="budget-source-box">
+              <strong id="bs-title">S/ 0 de carga a la caja concursal de EPS Grau</strong>
+              <span id="bs-text">Fuente del rubro: Aportes de saneamiento, Obras por Impuestos y MVCS con OTASS. Los pozos privados (S/ 0.85–1.4 M) los paga la inmobiliaria y las redes troncales el MVCS.</span>
+            </div>
+          </div>
+
+          <!-- Derecha: Semáforo 5 dimensiones + 5 riesgos clicables -->
+          <div class="card risk-panel anim-item anim-d3">
+            <div>
+              <div class="bp-lbl" style="margin-bottom: 8px;">Semáforo de factibilidad multidimensional</div>
+              <div class="dims-strip">
+                <div class="dim-chip"><span class="dc-dot"></span><span>Jurídica</span></div>
+                <div class="dim-chip warn"><span class="dc-dot"></span><span>Política</span></div>
+                <div class="dim-chip"><span class="dc-dot"></span><span>Económica</span></div>
+                <div class="dim-chip"><span class="dc-dot"></span><span>Social</span></div>
+                <div class="dim-chip"><span class="dc-dot"></span><span>Ambiental</span></div>
+              </div>
+
+              <div class="bp-lbl" style="margin-bottom: 7px;">Matriz de 5 riesgos críticos · Clic para ver mitigación</div>
+              <div class="risk-tabs">
+                <button class="risk-tab" data-risk="R1">R1</button>
+                <button class="risk-tab" data-risk="R2">R2</button>
+                <button class="risk-tab" data-risk="R3">R3</button>
+                <button class="risk-tab active" data-risk="R4">R4</button>
+                <button class="risk-tab" data-risk="R5">R5</button>
+              </div>
+            </div>
+
+            <div class="risk-detail" id="risk-detail">
+              <div>
+                <div class="rd-head">
+                  <div class="rd-title" id="rd-title">R4 · Rotación política y arbitraje distrital (2027 y 2031)</div>
+                  <span class="rd-pill" id="rd-pill">Impacto Alto · Prob. Alta</span>
+                </div>
+                <div class="rd-body" id="rd-body">Cambio de gestión municipal en enero de 2027 o flexibilización unilateral de licencias en Castilla y Veintiséis de Octubre.</div>
+              </div>
+              <div class="rd-mit" id="rd-mit">
+                <strong>Mitigación concreta:</strong> Acta de transferencia en diciembre 2026, ordenanza vinculante del PDM, filtro único de EPS Grau con OTASS y control concurrente de Contraloría.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 8 · INDICADORES Y EVALUACIÓN (Expositor 2)
+           ================================================================== -->
+      <section data-slide="8" data-block="Bloque 2 · Propuesta" data-speaker="Expositor 2" data-transition="slide">
+        <div class="slide-header anim-item anim-d1">
+          <div class="slide-kicker"><span class="dot"></span>08 · Indicadores y Evaluación (2026–2036)</div>
+          <h2 class="slide-title">Atribución causal honesta: qué depende de nosotros y qué se comparte con el Estado nacional.</h2>
+        </div>
+
+        <div class="s8-grid">
+          <!-- Nivel A: Atribución Directa -->
+          <div class="card ind-col anim-item anim-d2">
+            <div class="ind-col-head">
+              <span class="ind-badge a">Nivel A · Atribución directa (4 indicadores)</span>
+              <span style="font-size: 11px; color: var(--slate);">Financiado por esta propuesta</span>
+            </div>
+
+            <div class="ind-items">
+              <div class="ind-item">
+                <div class="ind-row-top">
+                  <span class="ind-name">1. Control de fuentes antes de Recepción</span>
+                  <span class="ind-nums">0 % → 70 % → 95–100 %</span>
+                </div>
+                <div class="ind-bar"><div class="ind-bar-fill" style="--target-w: 98%;"></div></div>
+                <div class="ind-meta">Línea base 2026 (directiva vencida) · Meta 2031 y 2036</div>
+              </div>
+
+              <div class="ind-item">
+                <div class="ind-row-top">
+                  <span class="ind-name">2. Drenaje sostenible (15 %) y piezómetro</span>
+                  <span class="ind-nums">0 % → 65 % → 95–100 %</span>
+                </div>
+                <div class="ind-bar"><div class="ind-bar-fill" style="--target-w: 96%;"></div></div>
+                <div class="ind-meta">Expedientes municipales y boletín piezométrico ANA y MPP</div>
+              </div>
+
+              <div class="ind-item">
+                <div class="ind-row-top">
+                  <span class="ind-name">3. Protección de 37 infraestructuras ante El Niño</span>
+                  <span class="ind-nums">0 → 22 (2031) → 37/37</span>
+                </div>
+                <div class="ind-bar"><div class="ind-bar-fill" style="--target-w: 100%;"></div></div>
+                <div class="ind-meta">Primeras 15 en 2028 · Fondo preventivo SUNASS (&gt;S/ 32.2 M)</div>
+              </div>
+
+              <div class="ind-item">
+                <div class="ind-row-top">
+                  <span class="ind-name">4. Ruta crítica periférica trazadora</span>
+                  <span class="ind-nums">2028 → 2031 → 2036</span>
+                </div>
+                <div class="ind-bar"><div class="ind-bar-fill" style="--target-w: 90%;"></div></div>
+                <div class="ind-meta">2028 saneamiento · 2031 fin pilón único · 2036 conexión formal</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nivel B: Contribución Compartida + Curva J SVG -->
+          <div class="card ind-col anim-item anim-d3">
+            <div class="ind-col-head">
+              <span class="ind-badge b">Nivel B · Contribución compartida (2 indicadores)</span>
+              <span style="font-size: 11px; color: var(--slate);">Con inversión nacional MVCS</span>
+            </div>
+
+            <div class="ind-item" style="margin-bottom: 12px;">
+              <div class="ind-row-top">
+                <span class="ind-name">5. Agua no facturada (EPS Grau)</span>
+                <span class="ind-nums" style="color: var(--cyan);">&gt;60 % → ≤50 % → ≤40 %</span>
+              </div>
+              <div class="ind-bar"><div class="ind-bar-fill" style="--target-w: 75%; background: linear-gradient(90deg, var(--alert), var(--cyan));"></div></div>
+              <div class="ind-meta">Baja realista de 20 puntos: 50 % control local y 50 % renovación estatal.</div>
+            </div>
+
+            <div class="jcurve-card">
+              <div class="ind-row-top">
+                <span class="ind-name">6. Reclamos semestrales SUNASS Piura («Curva J»)</span>
+                <span class="ind-nums" style="color: var(--wetland);">7,384 → ≤3,700 (−50 %)</span>
+              </div>
+
+              <svg class="jcurve-svg" viewBox="0 0 490 210" aria-label="Gráfico animado de la Curva J de reclamos ante SUNASS Piura">
+                <!-- Rejilla horizontal -->
+                <line x1="48" y1="30" x2="465" y2="30" stroke="#D9D3C5" stroke-dasharray="4,4" />
+                <line x1="48" y1="78" x2="465" y2="78" stroke="#D9D3C5" stroke-dasharray="4,4" />
+                <line x1="48" y1="126" x2="465" y2="126" stroke="#D9D3C5" stroke-dasharray="4,4" />
+                <line x1="48" y1="172" x2="465" y2="172" stroke="#94A3B8" stroke-width="1.2" />
+
+                <!-- Banda repunte transitorio -->
+                <rect x="132" y="24" width="94" height="148" rx="6" fill="#C84B31" fill-opacity="0.09" />
+                <text x="179" y="18" text-anchor="middle" font-size="9.8" font-weight="700" fill="#C84B31">Repunte por auditorías</text>
+
+                <!-- Etiquetas eje Y -->
+                <text x="42" y="34" text-anchor="end" font-size="10" fill="#52606D" font-family="JetBrains Mono, monospace">8.5k</text>
+                <text x="42" y="82" text-anchor="end" font-size="10" fill="#52606D" font-family="JetBrains Mono, monospace">6.0k</text>
+                <text x="42" y="130" text-anchor="end" font-size="10" fill="#52606D" font-family="JetBrains Mono, monospace">4.0k</text>
+                <text x="42" y="175" text-anchor="end" font-size="10" fill="#52606D" font-family="JetBrains Mono, monospace">2.0k</text>
+
+                <!-- Curva J animada -->
+                <path class="jcurve-path" d="M68,62 C115,52 146,34 179,38 C222,44 268,94 316,112 C368,131 412,140 448,144" fill="none" stroke="#0F3D5E" stroke-width="3.6" stroke-linecap="round" />
+
+                <!-- Puntos clave -->
+                <circle cx="68" cy="62" r="5.5" fill="#C84B31" stroke="#FFFFFF" stroke-width="2" />
+                <text x="68" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#C84B31" font-family="JetBrains Mono, monospace">7,384</text>
+
+                <circle cx="179" cy="38" r="5.5" fill="#C84B31" stroke="#FFFFFF" stroke-width="2" />
+                <text x="179" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#C84B31">Sinceramiento</text>
+
+                <circle cx="316" cy="112" r="5.5" fill="#0E7490" stroke="#FFFFFF" stroke-width="2" />
+                <text x="316" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0E7490" font-family="JetBrains Mono, monospace">≤5,200</text>
+
+                <circle cx="448" cy="144" r="6" fill="#2D6A4F" stroke="#FFFFFF" stroke-width="2" />
+                <text x="442" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2D6A4F" font-family="JetBrains Mono, monospace">≤3,700</text>
+
+                <!-- Años eje X -->
+                <text x="68" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2933">2026-I</text>
+                <text x="179" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#C84B31">2027–28</text>
+                <text x="316" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0E7490">2031 (−30 %)</text>
+                <text x="448" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2D6A4F">2036 (−50 %)</text>
+              </svg>
+
+              <div class="ind-meta">Cortes semestrales (enero y julio) y auditoría anual con Defensoría y vecinos.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 9 · CONCLUSIONES (Expositor 2 · 9:15 – 10:00)
+           ================================================================== -->
+      <section data-slide="9" data-block="Bloque 2 · Propuesta" data-speaker="Expositor 2" data-transition="fade">
+        <div class="slide-header anim-item anim-d1">
+          <div class="slide-kicker wetland"><span class="dot"></span>09 · Conclusiones y Decisiones Inmediatas</div>
+          <h2 class="slide-title">Cuatro decisiones ejecutivas para pasar del diagnóstico a la acción.</h2>
+        </div>
+
+        <div class="s9-limits anim-item anim-d2">
+          <strong>Diseñada para sobrevivir a tres límites reales del Estado peruano:</strong> los convenios voluntarios no frenan el arbitraje distrital, SUNARP tacha cargas sin ley nacional y exigir medidores antes de mejorar el servicio detona conflicto social.
+        </div>
+
+        <div class="s9-cards">
+          <div class="card dec-card anim-item anim-d2">
+            <div class="dec-num">01</div>
+            <div>
+              <div class="dec-title">Transferencia y primeros 120 días</div>
+              <div class="dec-text">Incluir el expediente base en el acta de diciembre 2026 y firmar el convenio marco en 2027 activando el protocolo digital estatal.</div>
+              <span class="dec-tag">Dic 2026 – Abr 2027 · MPP saliente y nueva gestión</span>
+            </div>
+          </div>
+
+          <div class="card dec-card d2 anim-item anim-d3">
+            <div class="dec-num">02</div>
+            <div>
+              <div class="dec-title">Candados normativos vigentes</div>
+              <div class="dec-text">Aprobar la reforma del PDM y la directiva permanente de fuentes propias, cerrando en Recepción Municipal con medidores al nacer.</div>
+              <span class="dec-tag">2027 · Concejo MPP y EPS Grau con OTASS</span>
+            </div>
+          </div>
+
+          <div class="card dec-card d3 anim-item anim-d4">
+            <div class="dec-num">03</div>
+            <div>
+              <div class="dec-title">Evidencia y control concurrente</div>
+              <div class="dec-text">Ejecutar en 2028 el catastro de pozos, auditar la directiva de 2023 con Contraloría y proteger las primeras 15 infraestructuras ante El Niño.</div>
+              <span class="dec-tag">2028 · ANA, Contraloría, EPS Grau y SUNASS</span>
+            </div>
+          </div>
+
+          <div class="card dec-card d4 anim-item anim-d5">
+            <div class="dec-num">04</div>
+            <div>
+              <div class="dec-title">Justicia territorial inmediata</div>
+              <div class="dec-text">Instalar la mesa vecinal con Defensoría y activar S/ 1.15 M para destrabar Ejidos de Huan, aliviar Ollanta Humala y revisar los 40 asentamientos.</div>
+              <span class="dec-tag">2027–2031 · MPP, Defensoría, MVCS y Obras por Impuestos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="s9-footer-cta anim-item anim-d6">
+          <span>Listos para evaluación y preguntas del Concejo Municipal · Pulsa <strong>Q</strong> para abrir los anexos técnicos de defensa.</span>
+          <button type="button" id="btn-open-qa-cta">Abrir Modo Defensa [Q]</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       HUD INFERIOR PERSISTENTE (PROGRESO 3PX + NÚMERO + BLOQUE + ATAJOS)
+       ====================================================================== -->
+  <footer class="deck-hud" aria-label="Barra de navegación y progreso">
+    <div class="hud-bar">
+      <div class="hud-left">
+        <span class="hud-slide-num" id="hud-slide-num">01 / 09</span>
+        <span class="hud-block-tag" id="hud-block-tag">Bloque 1 · Diagnóstico · Expositor 1</span>
+      </div>
+      <div class="hud-actions">
+        <button class="hud-btn" id="btn-prev" title="Anterior (←)">←</button>
+        <button class="hud-btn" id="btn-next" title="Siguiente (→)">→</button>
+        <button class="hud-btn" id="btn-notes" title="Notas de Presentador">Notas <kbd>S</kbd></button>
+        <button class="hud-btn" id="btn-qa" title="Modo Defensa Q&amp;A">Defensa <kbd>Q</kbd></button>
+        <button class="hud-btn" id="btn-fs" title="Pantalla completa">Full <kbd>F</kbd></button>
+      </div>
+    </div>
+    <div class="hud-progress-track">
+      <div class="hud-progress-fill" id="hud-progress-fill"></div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       PANEL DISCRETO DE NOTAS DE PRESENTADOR (TECLA S · 2 EXPOSITORES · 10:00)
+       ====================================================================== -->
+  <aside class="notes-drawer" id="notes-drawer" aria-label="Notas de presentador">
+    <div class="nd-head">
+      <span class="nd-head-title">Notas de Presentador · Guion Oral</span>
+      <button class="nd-close" id="btn-close-notes">Cerrar [S]</button>
+    </div>
+    <div class="nd-timer-bar">
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #94A3B8;">Cronómetro de exposición (10:00)</div>
+        <div class="timer-display" id="timer-display">10:00</div>
+      </div>
+      <div class="timer-controls">
+        <button id="btn-timer-toggle">Iniciar</button>
+        <button id="btn-timer-reset">Reiniciar</button>
+      </div>
+    </div>
+    <div class="nd-body">
+      <div class="nd-meta">
+        <span class="nd-chip" id="notes-speaker">Expositor 1</span>
+        <span class="nd-chip" id="notes-window">0:00 – 1:05</span>
+        <span class="nd-chip" id="notes-slide-lbl">Slide 1 de 9</span>
+      </div>
+      <ul class="nd-bullets" id="notes-bullets"></ul>
+      <div class="nd-cue" id="notes-cue" style="display: none;"></div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       MODAL MODO DEFENSA Q&A (TECLA Q + ATAJOS 1–4 + ESC)
+       ====================================================================== -->
+  <div class="qa-overlay" id="qa-overlay" role="dialog" aria-modal="true" aria-label="Modo Defensa Técnica">
+    <div class="qa-modal">
+      <div class="qa-header">
+        <div>
+          <h3>Modo Defensa Técnica — Respaldo para Preguntas (5 min)</h3>
+          <p>Usa las teclas 1 a 4 para cambiar de pestaña · Pulsa Esc o Q para volver a la presentación</p>
+        </div>
+        <button class="nd-close" id="btn-close-qa">Cerrar [Esc]</button>
+      </div>
+
+      <div class="qa-tabs">
+        <button class="qa-tab active" data-qa-tab="1">[1] Blindaje Jurídico</button>
+        <button class="qa-tab" data-qa-tab="2">[2] Matriz de 5 Riesgos</button>
+        <button class="qa-tab" data-qa-tab="3">[3] Detalle Presupuestal</button>
+        <button class="qa-tab" data-qa-tab="4">[4] Fuentes Oficiales</button>
+      </div>
+
+      <div class="qa-content">
+        <!-- PESTAÑA 1: BLINDAJE JURÍDICO -->
+        <div class="qa-pane active" id="qa-pane-1">
+          <table class="qa-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Norma vigente</th>
+                <th style="width: 22%;">Entidad competente</th>
+                <th>Alcance exacto en la propuesta (cero invasión de competencias)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ley N.° 27972</strong> y <strong>Ley N.° 31313</strong></td>
+                <td>MPP (Concejo Provincial)</td>
+                <td>Rectoría de planificación urbana y acondicionamiento territorial; habilita exigir 15 % de drenaje sostenible y proteger el Humedal Santa Julia.</td>
+              </tr>
+              <tr>
+                <td><strong>O.M. N.° 0437-00-CMPP</strong> (2026)</td>
+                <td>MPP · Ámbito metropolitano</td>
+                <td>Plan de Desarrollo Metropolitano aprobado por unanimidad; su reglamento reformado vincula obligatoriamente a Castilla y Veintiséis de Octubre.</td>
+              </tr>
+              <tr>
+                <td><strong>D.S. N.° 006-2017-VIVIENDA</strong> (TUO Ley N.° 29090) y D.S. N.° 029-2019</td>
+                <td>Distritos y SUNARP</td>
+                <td>El cierre de control opera únicamente en la Recepción Municipal de Obras con conformidad de EPS Grau; solo se inscriben cargas tipificadas en ley nacional (evita tachas en SUNARP).</td>
+              </tr>
+              <tr>
+                <td><strong>D.L. N.° 1620</strong> y <strong>D.S. N.° 001-2025-VIVIENDA</strong></td>
+                <td>EPS Grau y OTASS</td>
+                <td>Habilita la directiva permanente de factibilidades y fuentes propias como filtro sanitario único metropolitano sin vulnerar libre competencia ante INDECOPI.</td>
+              </tr>
+              <tr>
+                <td><strong>Ley N.° 29338</strong></td>
+                <td>ANA</td>
+                <td>Acreditación de disponibilidad hídrica, permisos y licencias de uso de agua subterránea y red piezométrica conforme al procedimiento regular nacional.</td>
+              </tr>
+              <tr>
+                <td><strong>RCD N.° 028-2026-SUNASS-CD</strong></td>
+                <td>SUNASS y EPS Grau</td>
+                <td>Habilita más de S/ 32.2 millones de fondos y reservas propias para proteger las 37 infraestructuras críticas frente al Fenómeno El Niño.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="qa-note-box">
+            <strong>Defensa clave ante INDECOPI y SUNARP:</strong> No se crea ninguna barrera burocrática municipal ni carga registral atípica; cada condición se ancla estrictamente en la ley nacional de habilitaciones urbanas, la normativa de saneamiento y la Ley de Recursos Hídricos.
+          </div>
+        </div>
+
+        <!-- PESTAÑA 2: MATRIZ DE 5 RIESGOS -->
+        <div class="qa-pane" id="qa-pane-2">
+          <table class="qa-table">
+            <thead>
+              <tr>
+                <th style="width: 21%;">Riesgo</th>
+                <th style="width: 15%;">Nivel</th>
+                <th style="width: 28%;">Cómo se materializa</th>
+                <th>Mitigación concreta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>R1. Denuncia ante INDECOPI</strong></td>
+                <td>Impacto Alto · Prob. Alta</td>
+                <td>Promotoras impugnan la reforma del PDM o la directiva sanitaria como barrera burocrática.</td>
+                <td>Anclar cargas solo en Ley N.° 29090, respetar a la ANA, publicar sustento técnico y plazos claros.</td>
+              </tr>
+              <tr>
+                <td><strong>R2. Gasto operativo en EPS Grau</strong></td>
+                <td>Muy alto · Prob. Alta</td>
+                <td>Recepción de pozos sin caja para energía y mantenimiento, presionando su deuda concursal.</td>
+                <td>Fideicomiso tarifario intangible, medidores al nacer en nuevos condominios y respaldo del OTASS.</td>
+              </tr>
+              <tr>
+                <td><strong>R3. Salinización de fuentes</strong></td>
+                <td>Alto · Media-Alta</td>
+                <td>Sobreextracción eleva sales o colapsos de desagües contaminan pozos urbanos.</td>
+                <td>Red base del acuífero, límites con ANA, análisis sanitarios previos y blindaje de 37 activos.</td>
+              </tr>
+              <tr>
+                <td><strong>R4. Rotación 2027 y arbitraje</strong></td>
+                <td>Alto · Prob. Alta</td>
+                <td>Cambio de gestión municipal en enero 2027 o flexibilización de licencias en distritos.</td>
+                <td>Acta de transferencia dic. 2026, PDM vinculante, filtro único EPS Grau/OTASS y control concurrente.</td>
+              </tr>
+              <tr>
+                <td><strong>R5. Retrasos Invierte.pe</strong></td>
+                <td>Alto · Prob. Alta</td>
+                <td>Licitaciones o arbitrajes postergan el megaproyecto nacional (CUI N.° 2302373) y Curumuy.</td>
+                <td>Paquetes modulares de última milla vía Obras por Impuestos y priorización de pozos validados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PESTAÑA 3: DETALLE PRESUPUESTAL -->
+        <div class="qa-pane" id="qa-pane-3">
+          <table class="qa-table">
+            <thead>
+              <tr>
+                <th>Componente del presupuesto de gestión</th>
+                <th style="width: 11%;">Objetivo</th>
+                <th style="width: 14%;">Monto (S/)</th>
+                <th style="width: 9%;">%</th>
+                <th style="width: 30%;">Fuente de financiamiento viable</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Catastro de pozos, auditoría directiva 2023 y protocolo digital estatal</td>
+                <td>OE1</td>
+                <td class="mono">650,000</td>
+                <td class="mono">16.5 %</td>
+                <td>Presupuesto MPP y asistencia técnica de OTASS y ANA</td>
+              </tr>
+              <tr>
+                <td>2. Micromedición focalizada (proyectos nuevos y grandes usuarios) y catastro comercial</td>
+                <td>OE1</td>
+                <td class="mono">900,000</td>
+                <td class="mono">22.8 %</td>
+                <td>Transferencias OTASS y MVCS, más reservas SUNASS</td>
+              </tr>
+              <tr>
+                <td>3. Mapa unificado de cuencas ciegas, red base del acuífero, diseño SUDS y estudios de riesgo</td>
+                <td>OE2 y OE3</td>
+                <td class="mono">850,000</td>
+                <td class="mono">21.5 %</td>
+                <td>Presupuesto MPP, fondo preventivo SUNASS y cooperación</td>
+              </tr>
+              <tr>
+                <td>4. Preinversión y cofinanciamiento de enlaces de última milla (Ejidos de Huan y Ollanta Humala)</td>
+                <td>OE3</td>
+                <td class="mono">1,150,000</td>
+                <td class="mono">29.1 %</td>
+                <td>Aportes de saneamiento, Obras por Impuestos y MVCS con OTASS</td>
+              </tr>
+              <tr>
+                <td>5. Gobernanza, soporte legal registral, mesa vecinal y reportes públicos</td>
+                <td>Transversal</td>
+                <td class="mono">400,000</td>
+                <td class="mono">10.1 %</td>
+                <td>Recursos ordinarios MPP y cooperación interinstitucional</td>
+              </tr>
+              <tr>
+                <td><strong>TOTAL PRESUPUESTO REFERENCIAL DE GESTIÓN Y ARTICULACIÓN</strong></td>
+                <td><strong>General</strong></td>
+                <td class="mono"><strong>3,950,000</strong></td>
+                <td class="mono"><strong>100 %</strong></td>
+                <td><strong>S/ 0 de carga directa a la caja concursal de EPS Grau</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="qa-note-box">
+            <strong>Supuestos y ruta al costeo definitivo (2027):</strong> Estimación a nivel de perfil sujeta al catastro de pozos y variación de sensores/medidores. El presupuesto vinculante se cierra en 2027 mediante estudio de mercado (catastro y protocolo digital), expedientes en el sistema nacional de inversión pública y metas incorporadas en el plan maestro de EPS Grau revisado por SUNASS. Los pozos privados (S/ 0.85–1.4 M) los costea cada inmobiliaria.
+          </div>
+        </div>
+
+        <!-- PESTAÑA 4: FUENTES OFICIALES VERIFICADAS -->
+        <div class="qa-pane" id="qa-pane-4">
+          <div class="qa-sources-grid">
+            <div class="qa-src-item">
+              <strong>MPP (2026a, 2026b, 2026c) · O.M. N.° 0437-00-CMPP</strong>
+              Plan de Desarrollo Metropolitano de Piura 2020–2040: 585,288 hab. a 860,930 al 2040; 28 pozos activos; 89 % incumplimiento de cloruros y 64 % conductividad.
+            </div>
+            <div class="qa-src-item">
+              <strong>SUNASS (2026a, 2026b, 2026c, 2026d)</strong>
+              Benchmarking 2026 (&gt;60 % pérdidas); 7,384 orientaciones en Piura (2026-I); mapa de riesgos (15 zonas, 78 cuencas, 37 activos, &gt;S/ 32.2 M); 101 activos en el norte.
+            </div>
+            <div class="qa-src-item">
+              <strong>Defensoría del Pueblo (2026a, 2026b)</strong>
+              Reporte de Conflictos N.° 270: 14 conflictos en Piura, Caso 1382-0924 (40 asentamientos), Caso 1438-0925 (Ollanta Humala) y requerimiento de septiembre 2026.
+            </div>
+            <div class="qa-src-item">
+              <strong>EPS Grau S.A. (2023a, 2023b, 2025a, 2025b) y OTASS (2026)</strong>
+              Directiva N.° 014-2023 (vigencia 45 días), Manual Curumuy (600 l/s), reglamento concursal 2025 y transferencia de &gt;S/ 6.8 M en mayo 2026 para 23 cisternas.
+            </div>
+            <div class="qa-src-item">
+              <strong>Evidencia periodística verificada (2024–2026)</strong>
+              Espinoza (2026: 15 % agua 24 h, déficit 900 l/s); Redacción Correo y El Tiempo (2026: S/ 4–5 M/mes, deuda ~S/ 300 M); Norte Sostenible (2026: Ciudad del Sol); Diario La Hora (2026: Ejidos de Huan).
+            </div>
+            <div class="qa-src-item">
+              <strong>Literatura científica reciente (2020–2026)</strong>
+              Sánchez Ruiz et al. (2026, Water); Rodríguez Mogollón &amp; Pasache Prieto (2026, HALAC); Caldas-Torres &amp; Aranda-Dioses (2026); Castillón et al. (2025); Hack et al. (2024); Córdova Aguilar (2020).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reveal.js local + lógica interactiva -->
+  <script src="./vendor/reveal/reveal.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
