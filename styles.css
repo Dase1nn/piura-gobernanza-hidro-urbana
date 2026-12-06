@@ -1,5 +1,6 @@
 /* ==========================================================================
    SISTEMA VISUAL: «EDITORIAL HIDRO-TERRITORIAL» (MODO CLARO PROYECTOR 16:9)
+   Pulido con Impeccable + Emil Kowalski Design Engineering + Anime.js v4
    Grupo 5 · Gobernanza Hidro-Urbana en Piura Metropolitana (2026–2036)
    ========================================================================== */
 
@@ -29,8 +30,19 @@
 
   --radius: 14px;
   --radius-sm: 10px;
-  --shadow-card: 0 6px 22px rgba(15, 61, 94, 0.06), 0 1px 3px rgba(15, 61, 94, 0.04);
-  --shadow-float: 0 14px 36px rgba(15, 61, 94, 0.14);
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 22px rgba(15, 61, 94, 0.055),
+    0 1px 3px rgba(15, 61, 94, 0.045);
+  --shadow-float:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 34px rgba(15, 61, 94, 0.13),
+    0 2px 6px rgba(15, 61, 94, 0.06);
+
+  /* Curvas custom Emil Kowalski (fuertes e intencionales) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -47,6 +59,7 @@ html, body {
   background-color: var(--bg-sand);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -94,15 +107,13 @@ html, body {
   overflow: hidden !important;
   top: 0 !important;
   left: 0 !important;
-  /* Transición profesional Reveal.js suavizada */
-  transition: transform 0.72s var(--ease-out-expo), opacity 0.58s var(--ease-out-expo) !important;
+  transition: transform 0.62s var(--ease-out-expo), opacity 0.48s var(--ease-out) !important;
 }
 
 .reveal .slides > section[hidden] {
   display: none !important;
 }
 
-/* Escalado limpio sin estilos por defecto intrusivos de Reveal */
 .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal p, .reveal ul, .reveal li {
   margin: 0;
   padding: 0;
@@ -111,44 +122,55 @@ html, body {
   text-shadow: none;
 }
 
+/* Elementos animados visibles por defecto (resiliencia si JS no carga; Anime.js coreografía entrada) */
+.reveal .slides > section .anim-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+/* Enmascarado sutil blur(2px) al intercambiar estados dinámicos (Emil Kowalski) */
+.swap-surface {
+  transition: filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
+}
+
+.swap-surface.is-swapping {
+  filter: blur(2px);
+  opacity: 0.74;
+}
+
 /* ==========================================================================
-   COREOGRAFÍA DE ENTRADA POR DIAPOSITIVA (TRANSICIONES PROFESIONALES)
+   FEEDBACK TÁCTIL UNIVERSAL (EMIL KOWALSKI: scale(0.97) EN :active)
    ========================================================================== */
 
-.reveal .slides > section .anim-item {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.55s var(--ease-out-expo),
-    transform 0.62s var(--ease-out-expo);
+button, .bento-card, .budget-row {
+  -webkit-tap-highlight-color: transparent;
 }
 
-.reveal .slides > section.present .anim-item {
-  opacity: 1;
-  transform: translateY(0);
+.tab-btn:active,
+.node-pill:active,
+.scen-btn:active,
+.bento-card:active,
+.tl-btn:active,
+.sb-seg:active,
+.risk-tab:active,
+.hud-btn:active,
+.qa-tab:active,
+.s9-footer-cta button:active,
+.timer-controls button:active,
+.nd-close:active {
+  transform: scale(0.97);
 }
 
-.reveal .slides > section.present .anim-d1 { transition-delay: 0.06s; }
-.reveal .slides > section.present .anim-d2 { transition-delay: 0.14s; }
-.reveal .slides > section.present .anim-d3 { transition-delay: 0.22s; }
-.reveal .slides > section.present .anim-d4 { transition-delay: 0.30s; }
-.reveal .slides > section.present .anim-d5 { transition-delay: 0.38s; }
-.reveal .slides > section.present .anim-d6 { transition-delay: 0.46s; }
-
-/* Reveal fragments con transición editorial refinada */
-.reveal .slides section .fragment {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.42s var(--ease-out-expo), transform 0.46s var(--ease-out-expo) !important;
-}
-
-.reveal .slides section .fragment.visible {
-  opacity: 1;
-  transform: translateY(0);
+button:focus-visible,
+.map-node:focus-visible,
+.bento-card:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
 }
 
 /* ==========================================================================
-   TIPOGRAFÍA Y CABECERAS EDITORIALES
+   TIPOGRAFÍA Y CABECERAS EDITORIALES (IMPECCABLE: text-wrap: balance)
    ========================================================================== */
 
 .inst-strip {
@@ -207,17 +229,18 @@ html, body {
 
 .slide-title {
   font-family: var(--font-serif) !important;
-  font-size: 31px !important;
+  font-size: 30.5px !important;
   font-weight: 700 !important;
-  line-height: 1.16 !important;
+  line-height: 1.15 !important;
   color: var(--aquifer) !important;
-  letter-spacing: -0.015em !important;
-  max-width: 1120px;
+  letter-spacing: -0.018em !important;
+  max-width: 1140px;
+  text-wrap: balance;
 }
 
 .slide-title.hero {
-  font-size: 35px !important;
-  line-height: 1.14 !important;
+  font-size: 34.5px !important;
+  line-height: 1.13 !important;
 }
 
 .slide-subtitle {
@@ -227,7 +250,7 @@ html, body {
   line-height: 1.38;
 }
 
-/* Tarjetas base */
+/* Tarjetas base con tacto editorial */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -310,12 +333,7 @@ html, body {
   justify-content: space-between;
   position: relative;
   overflow: hidden;
-  transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
-}
-
-.kpi-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-float);
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
 
 .kpi-card::after {
@@ -400,7 +418,11 @@ html, body {
   font-weight: 600;
   color: var(--slate);
   cursor: pointer;
-  transition: all 0.25s var(--ease-out-expo);
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    transform 140ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
 }
 
 .tab-btn.active {
@@ -409,25 +431,14 @@ html, body {
   box-shadow: 0 3px 10px rgba(15, 61, 94, 0.22);
 }
 
-.tab-btn:hover:not(.active) {
-  color: var(--aquifer);
-  background: rgba(255, 255, 255, 0.6);
-}
-
 .s2-pane {
   display: none;
   flex: 1;
   min-height: 0;
-  animation: paneFade 0.4s var(--ease-out-expo);
 }
 
 .s2-pane.active {
   display: grid;
-}
-
-@keyframes paneFade {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 .s2-map-layout {
@@ -453,13 +464,9 @@ html, body {
 
 .map-node {
   cursor: pointer;
-  transition: transform 0.22s var(--ease-out-expo);
+  transition: transform 180ms var(--ease-out);
   transform-box: fill-box;
   transform-origin: center;
-}
-
-.map-node:hover {
-  transform: scale(1.16);
 }
 
 .map-node .pulse-ring {
@@ -470,11 +477,11 @@ html, body {
 
 .map-node.active .pulse-ring {
   stroke-width: 3;
-  animation-duration: 1.4s;
+  animation-duration: 1.45s;
 }
 
 @keyframes nodePulse {
-  0% { transform: scale(0.95); opacity: 0.75; }
+  0% { transform: scale(0.95); opacity: 0.72; }
   70% { transform: scale(1.75); opacity: 0; }
   100% { transform: scale(1.75); opacity: 0; }
 }
@@ -499,7 +506,11 @@ html, body {
   text-align: left;
   cursor: pointer;
   font-family: var(--font-sans);
-  transition: all 0.22s var(--ease-out-expo);
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    transform 140ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
 }
 
 .node-pill .np-num {
@@ -536,6 +547,7 @@ html, body {
   flex-direction: column;
   justify-content: space-between;
   border-top: 4px solid var(--alert);
+  transition: border-color 220ms var(--ease-out), filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
 }
 
 .node-detail-card.wetland { border-top-color: var(--wetland); }
@@ -569,7 +581,7 @@ html, body {
 
 .nd-metric {
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 700;
   color: var(--alert);
   margin-bottom: 8px;
@@ -747,17 +759,16 @@ html, body {
   cursor: pointer;
   white-space: nowrap;
   box-shadow: 0 5px 14px rgba(15, 61, 94, 0.16);
-  transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
   z-index: 3;
 }
 
-.actor-bubble:hover {
-  transform: translate(-50%, -50%) scale(1.08);
-  z-index: 6;
+.actor-bubble:active {
+  transform: translate(-50%, -50%) scale(0.96);
 }
 
 .actor-bubble.active {
-  transform: translate(-50%, -50%) scale(1.12);
+  transform: translate(-50%, -50%) scale(1.1);
   box-shadow: 0 0 0 4px rgba(15, 61, 94, 0.22), 0 10px 22px rgba(15, 61, 94, 0.24);
   z-index: 7;
 }
@@ -796,6 +807,7 @@ html, body {
   flex-direction: column;
   justify-content: space-between;
   border-top: 4px solid var(--alert);
+  transition: border-color 220ms var(--ease-out), filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
 }
 
 .actor-inspector.impulsor { border-top-color: var(--wetland); }
@@ -865,7 +877,7 @@ html, body {
 }
 
 /* ==========================================================================
-   SLIDE 4 · PROSPECTIVA TERRITORIAL (SELECTOR 3 ESCENARIOS)
+   SLIDE 4 · PROSPECTIVA TERRITORIAL (SELECTOR 3 ESCENARIOS · GPU scaleX)
    ========================================================================== */
 
 .scenario-bar {
@@ -886,7 +898,11 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: all 0.28s var(--ease-out-expo);
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    transform 150ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
 }
 
 .scen-btn .sb-kicker {
@@ -909,7 +925,11 @@ html, body {
   height: 12px;
   border-radius: 50%;
   background: var(--border-strong);
-  transition: all 0.25s ease;
+  transition: background-color 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+
+.scen-btn.active .sb-dot {
+  transform: scale(1.15);
 }
 
 .scen-btn.active[data-scen="tendencial"] {
@@ -943,7 +963,7 @@ html, body {
   flex-direction: column;
   justify-content: space-evenly;
   gap: 22px;
-  transition: border-color 0.35s ease;
+  transition: border-color 240ms var(--ease-out), filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
 }
 
 .scenario-stage[data-theme="tendencial"] { border-top-color: var(--slate); }
@@ -992,25 +1012,27 @@ html, body {
 }
 
 .meter-fill {
+  width: 100%;
   height: 100%;
   border-radius: 999px;
   background: var(--wetland);
-  transition: width 0.65s var(--ease-out-expo), background-color 0.35s ease;
+  transform-origin: left center;
+  transition: background-color 240ms var(--ease-out);
+  will-change: transform;
 }
 
 .meter-sub {
-  margin-top: 8px;
-  font-size: 12px;
+  margin-top: 9px;
+  font-size: 12.2px;
   color: var(--slate);
-  line-height: 1.32;
+  line-height: 1.35;
 }
 
 .scen-bullets {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 16px;
-  padding-top: 16px;
+  gap: 18px;
+  padding-top: 18px;
   border-top: 1px solid var(--border);
 }
 
@@ -1024,8 +1046,8 @@ html, body {
 }
 
 .sb-item-txt {
-  font-size: 13.5px;
-  line-height: 1.42;
+  font-size: 13.6px;
+  line-height: 1.44;
   color: var(--ink);
 }
 
@@ -1077,21 +1099,19 @@ html, body {
   justify-content: space-between;
   border-top: 5px solid var(--aquifer);
   cursor: pointer;
-  transition: all 0.28s var(--ease-out-expo);
+  transition:
+    transform 180ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
   position: relative;
 }
 
 .bento-card.f2 { border-top-color: var(--wetland); }
 .bento-card.f3 { border-top-color: var(--cyan); }
 
-.bento-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-float);
-}
-
 .bento-card.active {
   background: #FFFFFF;
-  box-shadow: 0 12px 30px rgba(15, 61, 94, 0.14);
+  box-shadow: 0 12px 30px rgba(15, 61, 94, 0.13);
 }
 
 .bento-head {
@@ -1170,7 +1190,7 @@ html, body {
   font-size: 12px;
   line-height: 1.36;
   color: var(--aquifer);
-  transition: all 0.25s ease;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out);
 }
 
 .bento-card.active .bento-extra {
@@ -1301,7 +1321,11 @@ html, body {
   text-align: center;
   cursor: pointer;
   font-family: var(--font-sans);
-  transition: all 0.25s var(--ease-out-expo);
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    transform 150ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
 }
 
 .tl-btn .tl-year {
@@ -1333,23 +1357,24 @@ html, body {
   background: var(--bg-sand);
   border: 1px solid var(--border);
   border-radius: 11px;
-  padding: 14px 18px;
+  padding: 16px 18px;
   display: grid;
   grid-template-columns: 1.4fr 0.7fr;
   gap: 18px;
   align-items: center;
+  transition: filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
 }
 
 .tl-detail-title {
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--aquifer);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .tl-detail-text {
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 13.2px;
+  line-height: 1.42;
   color: var(--ink);
 }
 
@@ -1357,7 +1382,7 @@ html, body {
   background: #FFFFFF;
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 10px 13px;
+  padding: 11px 14px;
 }
 
 .tl-detail-resp span {
@@ -1439,11 +1464,12 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: filter 0.2s ease, transform 0.2s ease;
+  transform-origin: left center;
+  transition: filter 160ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
-.sb-seg:hover, .sb-seg.active {
-  filter: brightness(1.1);
+.sb-seg.active {
+  filter: brightness(1.12);
 }
 
 .sb-seg.s1 { background: #0F3D5E; width: 29.1%; }
@@ -1468,10 +1494,10 @@ html, body {
   border: 1px solid transparent;
   cursor: pointer;
   font-size: 12.2px;
-  transition: all 0.2s ease;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 
-.budget-row:hover, .budget-row.active {
+.budget-row.active {
   background: var(--bg-sand);
   border-color: var(--border-strong);
 }
@@ -1493,21 +1519,22 @@ html, body {
   background: var(--wetland-soft);
   border: 1px solid rgba(45, 106, 79, 0.28);
   border-radius: 10px;
-  padding: 10px 13px;
+  padding: 11px 14px;
   margin-top: 8px;
+  transition: filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
 }
 
 .budget-source-box strong {
   display: block;
   font-size: 12.5px;
   color: var(--wetland);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
 .budget-source-box span {
-  font-size: 11.8px;
+  font-size: 11.9px;
   color: var(--ink);
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .risk-panel {
@@ -1572,7 +1599,11 @@ html, body {
   font-weight: 700;
   color: var(--slate);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 140ms var(--ease-out);
 }
 
 .risk-tab.active {
@@ -1586,30 +1617,33 @@ html, body {
   background: var(--bg-sand);
   border: 1px solid var(--border);
   border-radius: 11px;
-  padding: 14px 16px;
+  padding: 18px 18px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 16px;
+  transition: filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
 }
 
 .rd-head {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 10px;
   margin-bottom: 8px;
 }
 
 .rd-title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--aquifer);
+  line-height: 1.25;
 }
 
 .rd-pill {
   font-size: 10.5px;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   background: var(--alert-soft);
   color: var(--alert);
@@ -1617,24 +1651,23 @@ html, body {
 }
 
 .rd-body {
-  font-size: 12.6px;
-  line-height: 1.4;
+  font-size: 13.4px;
+  line-height: 1.46;
   color: var(--ink);
 }
 
 .rd-mit {
-  margin-top: 10px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: #FFFFFF;
   border-left: 3.5px solid var(--wetland);
   border-radius: 8px;
-  font-size: 12.4px;
-  line-height: 1.38;
+  font-size: 13px;
+  line-height: 1.44;
   color: var(--ink);
 }
 
 /* ==========================================================================
-   SLIDE 8 · INDICADORES Y EVALUACIÓN (NIVEL A + NIVEL B + CURVA J SVG)
+   SLIDE 8 · INDICADORES Y EVALUACIÓN (GPU scaleX + CURVA J ANIME.JS)
    ========================================================================== */
 
 .s8-grid {
@@ -1719,15 +1752,13 @@ html, body {
 }
 
 .ind-bar-fill {
+  width: 100%;
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--cyan), var(--wetland));
-  width: 0;
-  transition: width 0.9s var(--ease-out-expo);
-}
-
-.reveal .slides > section.present .ind-bar-fill {
-  width: var(--target-w, 95%);
+  transform-origin: left center;
+  transform: scaleX(1);
+  will-change: transform;
 }
 
 .ind-meta {
@@ -1751,14 +1782,9 @@ html, body {
   height: 215px;
 }
 
-.jcurve-path {
-  stroke-dasharray: 640;
-  stroke-dashoffset: 640;
-  transition: stroke-dashoffset 1.35s var(--ease-out-expo) 0.25s;
-}
-
-.reveal .slides > section.present .jcurve-path {
-  stroke-dashoffset: 0;
+.jcurve-dot {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 /* ==========================================================================
@@ -1790,12 +1816,7 @@ html, body {
   display: flex;
   gap: 16px;
   align-items: flex-start;
-  transition: transform 0.24s var(--ease-out-expo), box-shadow 0.24s ease;
-}
-
-.dec-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-float);
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
 
 .dec-num {
@@ -1857,10 +1878,11 @@ html, body {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 160ms var(--ease-out);
 }
 
 /* ==========================================================================
-   HUD INFERIOR DISCRETO (BARRA DE PROGRESO + BLOQUE + CONTROLES)
+   HUD INFERIOR DISCRETO (BARRA DE PROGRESO GPU scaleX + BLOQUE + ATAJOS)
    ========================================================================== */
 
 .deck-hud {
@@ -1896,7 +1918,7 @@ html, body {
 }
 
 .hud-block-tag {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.84);
   border: 1px solid var(--border);
   padding: 2px 10px;
   border-radius: 999px;
@@ -1914,7 +1936,7 @@ html, body {
 
 .hud-btn {
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.88);
   color: var(--aquifer);
   border-radius: 7px;
   padding: 4px 10px;
@@ -1922,13 +1944,11 @@ html, body {
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.hud-btn:hover {
-  background: var(--aquifer);
-  color: #FFFFFF;
-  border-color: var(--aquifer);
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 130ms var(--ease-out);
 }
 
 .hud-btn kbd {
@@ -1940,25 +1960,25 @@ html, body {
   margin-left: 3px;
 }
 
-.hud-btn:hover kbd {
-  background: rgba(255, 255, 255, 0.22);
-}
-
 .hud-progress-track {
   width: 100%;
   height: 3px;
   background: rgba(15, 61, 94, 0.1);
+  overflow: hidden;
 }
 
 .hud-progress-fill {
+  width: 100%;
   height: 100%;
-  width: 11.11%;
   background: var(--cyan);
-  transition: width 0.45s var(--ease-out-expo);
+  transform-origin: left center;
+  transform: scaleX(0.1111);
+  transition: transform 360ms var(--ease-out);
+  will-change: transform;
 }
 
 /* ==========================================================================
-   PANEL DE NOTAS DE PRESENTADOR (TECLA S) + CRONÓMETRO 10:00
+   PANEL DE NOTAS DE PRESENTADOR (origin-aware bottom right · entrada/salida asimétrica)
    ========================================================================== */
 
 .notes-drawer {
@@ -1976,16 +1996,18 @@ html, body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transform: translateY(18px) scale(0.98);
+  transform-origin: bottom right;
+  transform: translateY(10px) scale(0.96);
   opacity: 0;
   pointer-events: none;
-  transition: all 0.28s var(--ease-out-expo);
+  transition: transform 180ms var(--ease-out), opacity 160ms var(--ease-out);
 }
 
 .notes-drawer.open {
   transform: translateY(0) scale(1);
   opacity: 1;
   pointer-events: auto;
+  transition: transform 260ms var(--ease-drawer), opacity 220ms var(--ease-out);
 }
 
 .nd-head {
@@ -2037,10 +2059,7 @@ html, body {
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-}
-
-.timer-controls button:hover, .nd-close:hover {
-  background: rgba(255, 255, 255, 0.2);
+  transition: background-color 150ms var(--ease-out), transform 130ms var(--ease-out);
 }
 
 .nd-body {
@@ -2084,7 +2103,7 @@ html, body {
 }
 
 /* ==========================================================================
-   MODAL MODO DEFENSA Q&A (TECLA Q + ATAJOS 1–4)
+   MODAL MODO DEFENSA Q&A (centrado · scale(0.96) · salida rápida)
    ========================================================================== */
 
 .qa-overlay {
@@ -2098,12 +2117,13 @@ html, body {
   justify-content: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.28s var(--ease-out-expo);
+  transition: opacity 180ms var(--ease-out);
 }
 
 .qa-overlay.open {
   opacity: 1;
   pointer-events: auto;
+  transition: opacity 240ms var(--ease-out);
 }
 
 .qa-modal {
@@ -2116,12 +2136,14 @@ html, body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transform: translateY(16px) scale(0.97);
-  transition: transform 0.32s var(--ease-out-expo);
+  transform-origin: center center;
+  transform: scale(0.96);
+  transition: transform 180ms var(--ease-out);
 }
 
 .qa-overlay.open .qa-modal {
-  transform: translateY(0) scale(1);
+  transform: scale(1);
+  transition: transform 260ms var(--ease-out);
 }
 
 .qa-header {
@@ -2165,7 +2187,11 @@ html, body {
   color: var(--aquifer);
   cursor: pointer;
   text-align: left;
-  transition: all 0.2s ease;
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 130ms var(--ease-out);
 }
 
 .qa-tab.active {
@@ -2186,7 +2212,6 @@ html, body {
 
 .qa-pane.active {
   display: block;
-  animation: paneFade 0.28s var(--ease-out-expo);
 }
 
 .qa-table {
@@ -2251,6 +2276,90 @@ html, body {
 }
 
 /* ==========================================================================
+   HOVER PROTEGIDO CONTRA DISPOSITIVOS TÁCTILES (EMIL KOWALSKI)
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .kpi-card:hover,
+  .dec-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-float);
+  }
+
+  .bento-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-float);
+  }
+
+  .tab-btn:hover:not(.active) {
+    color: var(--aquifer);
+    background: rgba(255, 255, 255, 0.65);
+  }
+
+  .map-node:hover {
+    transform: scale(1.14);
+  }
+
+  .actor-bubble:hover {
+    transform: translate(-50%, -50%) scale(1.07);
+    z-index: 6;
+  }
+
+  .sb-seg:hover {
+    filter: brightness(1.1);
+  }
+
+  .budget-row:hover {
+    background: var(--bg-sand);
+    border-color: var(--border-strong);
+  }
+
+  .hud-btn:hover {
+    background: var(--aquifer);
+    color: #FFFFFF;
+    border-color: var(--aquifer);
+  }
+
+  .hud-btn:hover kbd {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .timer-controls button:hover,
+  .nd-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* ==========================================================================
+   ACCESIBILIDAD: prefers-reduced-motion (EMIL KOWALSKI + ANIME.JS)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal .slides > section {
+    transition: opacity 0.2s ease !important;
+  }
+
+  .notes-drawer,
+  .notes-drawer.open,
+  .qa-modal,
+  .qa-overlay.open .qa-modal {
+    transform: none !important;
+    transition: opacity 180ms ease !important;
+  }
+
+  .map-node .pulse-ring {
+    animation: none !important;
+    opacity: 0.35;
+  }
+}
+
+/* ==========================================================================
    IMPRESIÓN A PDF (@media print) — 1 SLIDE EXACTO POR HOJA APAISADA 16:9
    ========================================================================== */
 
@@ -2299,13 +2408,5 @@ html, body {
   .reveal .slides > section .fragment {
     opacity: 1 !important;
     transform: none !important;
-  }
-
-  .ind-bar-fill {
-    width: var(--target-w, 95%) !important;
-  }
-
-  .jcurve-path {
-    stroke-dashoffset: 0 !important;
   }
 }

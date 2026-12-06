@@ -1,10 +1,14 @@
 /* ==========================================================================
-   LÓGICA INTERACTIVA, REVEAL.JS, NOTAS DE PRESENTADOR Y MODO DEFENSA Q&A
+   LÓGICA INTERACTIVA, REVEAL.JS, ANIME.JS V4, NOTAS Y MODO DEFENSA Q&A
+   Pulido con Anime.js v4.5 + Emil Kowalski Design Engineering + Impeccable
    Grupo 5 · Gobernanza Hidro-Urbana en Piura Metropolitana (2026–2036)
    ========================================================================== */
 
 (function () {
   'use strict';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const A = window.anime || null;
 
   /* ------------------------------------------------------------------------
      1. DATOS ESTRUCTURADOS (100 % ALINEADOS AL DOCUMENTO VERIFICADO)
@@ -151,15 +155,15 @@
     tendencial: {
       theme: 'tendencial',
       anfVal: '>50 % pérdidas',
-      anfW: '76%',
+      anfScale: 0.76,
       anfColor: '#52606D',
       anfSub: 'EPS Grau sigue sin caja propia para renovar redes y depende de auxilios en cisternas.',
       fenVal: '78 cuencas vulnerables',
-      fenW: '28%',
+      fenScale: 0.28,
       fenColor: '#52606D',
       fenSub: 'Atención solo con bombeos reactivos tras cada lluvia intensa; drenaje urbano sin reforma.',
       socVal: 'Racionamiento 12 h',
-      socW: '32%',
+      socScale: 0.32,
       socColor: '#52606D',
       socSub: 'Nuevos casos tipo Ciudad del Sol y litigios permanentes en SUNASS e INDECOPI.',
       driver: 'Expansión periférica dispersa, arbitraje regulatorio entre distritos y subsidios reactivos para camiones cisterna.',
@@ -169,15 +173,15 @@
     critico: {
       theme: 'critico',
       anfVal: 'Colapso financiero',
-      anfW: '96%',
+      anfScale: 0.96,
       anfColor: '#C84B31',
       anfSub: 'Caída de cobranza impide cumplir el plan concursal al 2034 y dispara la crisis operativa.',
       fenVal: 'Colapso 37 activos',
-      fenW: '12%',
+      fenScale: 0.14,
       fenColor: '#C84B31',
       fenSub: 'Inundación de estaciones de bombeo obliga a cortar el agua potable para evitar desbordes.',
       socVal: 'Crisis gobernabilidad',
-      socW: '14%',
+      socScale: 0.16,
       socColor: '#C84B31',
       socSub: 'Escalamiento de conflictos en los 40 asentamientos y desvalorización del suelo periférico.',
       driver: 'Fenómeno El Niño severo seguido de sequía prolongada sobre 78 cuencas ciegas y un Poechos aún más colmatado.',
@@ -187,15 +191,15 @@
     deseado: {
       theme: 'deseado',
       anfVal: '40 % o menos',
-      anfW: '38%',
+      anfScale: 0.38,
       anfColor: '#2D6A4F',
       anfSub: 'Baja realista de 20 puntos: mitad control local y medición, mitad renovación estatal.',
       fenVal: '37/37 protegidas',
-      fenW: '100%',
+      fenScale: 1.0,
       fenColor: '#2D6A4F',
       fenSub: '15 % de drenaje sostenible (SUDS), piezómetros y Humedal Santa Julia blindado.',
       socVal: 'Reclamos −50 %',
-      socW: '88%',
+      socScale: 0.88,
       socColor: '#0E7490',
       socSub: 'Fin del pilón único en Ejidos de Huan (2031) e integración formal al 2036 tras curva J.',
       driver: 'Reforma del Plan Metropolitano, filtro único de EPS Grau con el OTASS, ley de habilitaciones e inversión nacional.',
@@ -383,7 +387,165 @@
   };
 
   /* ------------------------------------------------------------------------
-     2. INICIALIZACIÓN DE REVEAL.JS (1280×720 RESPONSIVO + TRANSICIONES)
+     2. MOTOR DE COREOGRAFÍA ANIME.JS V4 (CANCELABLE + REDUCED-MOTION SAFE)
+     ------------------------------------------------------------------------ */
+
+  let activeTimeline = null;
+
+  function cancelSlideTimeline() {
+    if (activeTimeline) {
+      try { activeTimeline.cancel(); } catch (_) {}
+      activeTimeline = null;
+    }
+  }
+
+  /* Enmascarado suave con blur(2px) al cambiar texto/contenido dinámico (Emil Kowalski) */
+  function swapWithBlur(el, applyUpdate) {
+    if (!el || prefersReducedMotion) {
+      applyUpdate();
+      return;
+    }
+    el.classList.add('swap-surface', 'is-swapping');
+    window.setTimeout(() => {
+      applyUpdate();
+      requestAnimationFrame(() => {
+        el.classList.remove('is-swapping');
+      });
+    }, 85);
+  }
+
+  function animateSvgFlows(selector, durationMs) {
+    if (!A || prefersReducedMotion || !A.svg || !A.svg.createDrawable) return;
+    const els = document.querySelectorAll(selector);
+    if (!els.length) return;
+    try {
+      A.animate(A.svg.createDrawable(selector), {
+        draw: ['0 0', '0 1'],
+        duration: durationMs || 720,
+        ease: 'outQuart',
+        delay: A.stagger(80)
+      });
+    } catch (_) {}
+  }
+
+  function runSlideChoreography(slideIndex) {
+    cancelSlideTimeline();
+    const sections = document.querySelectorAll('.reveal .slides > section');
+    const sec = sections[slideIndex];
+    if (!sec || !A || prefersReducedMotion) return;
+
+    const num = slideIndex + 1;
+    const animItems = sec.querySelectorAll('.anim-item');
+
+    const tl = A.createTimeline({
+      defaults: { ease: 'outExpo', duration: 460 }
+    });
+    activeTimeline = tl;
+
+    // Entrada escalonada no uniforme (gaps se comprimen orgánicamente con outQuad)
+    if (animItems.length) {
+      tl.add(animItems, {
+        translateY: [14, 0],
+        opacity: [0, 1],
+        scale: [0.985, 1],
+        delay: A.stagger(52, { from: 'first', ease: 'outQuad' })
+      }, 0);
+    }
+
+    // Coreografías específicas por diapositiva
+    if (num === 1) {
+      sec.querySelectorAll('.kpi-count').forEach((el, idx) => {
+        const target = parseInt(el.dataset.target, 10);
+        if (isNaN(target)) return;
+        const state = { val: 0 };
+        A.animate(state, {
+          val: target,
+          duration: 680,
+          delay: 140 + idx * 65,
+          ease: 'outExpo',
+          onUpdate: () => { el.textContent = String(Math.round(state.val)); }
+        });
+      });
+    } else if (num === 2) {
+      if (document.getElementById('s2-pane-map').classList.contains('active')) {
+        animateSvgFlows('.draw-river, .draw-corridor', 780);
+      } else {
+        animateSvgFlows('.draw-flow', 680);
+      }
+    } else if (num === 3) {
+      const bubbles = sec.querySelectorAll('.actor-bubble');
+      if (bubbles.length) {
+        tl.add(bubbles, {
+          opacity: [0, 1],
+          scale: [0.92, 1],
+          ease: A.spring({ bounce: 0.14, duration: 420 }),
+          delay: A.stagger(32, { from: 'center', ease: 'outQuad' })
+        }, 120);
+      }
+    } else if (num === 4) {
+      const activeBtn = sec.querySelector('.scen-btn.active');
+      const key = activeBtn ? activeBtn.dataset.scen : 'deseado';
+      const s = SCENARIOS[key];
+      if (s) {
+        ['m-anf-bar', 'm-fen-bar', 'm-soc-bar'].forEach((id, i) => {
+          const bar = document.getElementById(id);
+          const sc = [s.anfScale, s.fenScale, s.socScale][i];
+          if (bar) {
+            tl.add(bar, {
+              scaleX: [0.05, sc],
+              duration: 520,
+              ease: 'outExpo'
+            }, 140 + i * 55);
+          }
+        });
+      }
+    } else if (num === 6) {
+      animateSvgFlows('.draw-lock-arrow', 540);
+    } else if (num === 7) {
+      const segs = sec.querySelectorAll('.sb-seg');
+      if (segs.length) {
+        tl.add(segs, {
+          scaleX: [0.04, 1],
+          opacity: [0.4, 1],
+          duration: 460,
+          delay: A.stagger(48, { from: 'first', ease: 'outQuad' })
+        }, 140);
+      }
+    } else if (num === 8) {
+      // Barras GPU scaleX en Nivel A y Nivel B
+      const fills = sec.querySelectorAll('.ind-bar-fill');
+      fills.forEach((bar, i) => {
+        const sc = parseFloat(bar.dataset.scale || '0.95');
+        tl.add(bar, {
+          scaleX: [0.03, sc],
+          duration: 620,
+          ease: 'outExpo'
+        }, 130 + i * 55);
+      });
+      // Trazado real de la «Curva J» con anime.svg.createDrawable + puntos secuenciales
+      try {
+        if (A.svg && A.svg.createDrawable) {
+          tl.add(A.svg.createDrawable('.jcurve-path'), {
+            draw: ['0 0', '0 1'],
+            duration: 900,
+            ease: 'outQuart'
+          }, 220);
+        }
+      } catch (_) {}
+      const dots = sec.querySelectorAll('.jcurve-dot');
+      if (dots.length) {
+        tl.add(dots, {
+          opacity: [0, 1],
+          scale: [0.88, 1],
+          ease: A.spring({ bounce: 0.16, duration: 360 }),
+          delay: A.stagger(110, { from: 'first', ease: 'outQuad' })
+        }, 420);
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. INICIALIZACIÓN DE REVEAL.JS (1280×720 RESPONSIVO)
      ------------------------------------------------------------------------ */
 
   const deck = new Reveal({
@@ -402,7 +564,6 @@
     transitionSpeed: 'default',
     backgroundTransition: 'fade',
     keyboard: {
-      // Reservamos S, Q, F y 1-4 para nuestros controles integrados
       83: null, // S
       81: null, // Q
       70: null  // F
@@ -410,7 +571,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     3. UTILIDADES DE INTERFAZ (HUD, CONTADORES, NOTAS, CRONÓMETRO, Q&A)
+     4. HUD, NOTAS DE PRESENTADOR Y CRONÓMETRO 10:00
      ------------------------------------------------------------------------ */
 
   const hudNum = document.getElementById('hud-slide-num');
@@ -426,26 +587,6 @@
 
   const qaOverlay = document.getElementById('qa-overlay');
 
-  let kpiAnimatedOnce = false;
-
-  function animateKpiCounters() {
-    if (kpiAnimatedOnce) return;
-    kpiAnimatedOnce = true;
-    document.querySelectorAll('.kpi-count').forEach((el) => {
-      const target = parseInt(el.dataset.target, 10);
-      if (isNaN(target)) return;
-      const duration = 850;
-      const start = performance.now();
-      function tick(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = String(Math.round(target * eased));
-        if (progress < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  }
-
   function updateHudAndNotes(slideIndex) {
     const num = slideIndex + 1;
     const total = 9;
@@ -455,7 +596,7 @@
 
     hudNum.textContent = `${String(num).padStart(2, '0')} / 0${total}`;
     hudBlock.textContent = `${block} · ${speaker}`;
-    hudFill.style.width = `${(num / total) * 100}%`;
+    hudFill.style.transform = `scaleX(${(num / total).toFixed(4)})`;
 
     const note = PRESENTER_NOTES[num];
     if (note) {
@@ -469,10 +610,6 @@
       } else {
         notesCue.style.display = 'none';
       }
-    }
-
-    if (num === 1) {
-      animateKpiCounters();
     }
   }
 
@@ -513,7 +650,6 @@
     renderTimer();
   });
 
-  /* Toggle Notas (S) y Modal Defensa (Q) */
   function toggleNotes() {
     notesDrawer.classList.toggle('open');
   }
@@ -541,7 +677,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. INTERACCIONES INTERNAS POR SLIDE
+     5. INTERACCIONES INTERNAS POR SLIDE (CON FÍSICA Y BLUR SWAP)
      ------------------------------------------------------------------------ */
 
   // Slide 2: Pestañas A / B
@@ -553,8 +689,25 @@
         b.classList.toggle('active', isActive);
         b.setAttribute('aria-selected', String(isActive));
       });
-      document.getElementById('s2-pane-map').classList.toggle('active', target === 'map');
-      document.getElementById('s2-pane-xray').classList.toggle('active', target === 'xray');
+      const mapPane = document.getElementById('s2-pane-map');
+      const xrayPane = document.getElementById('s2-pane-xray');
+      mapPane.classList.toggle('active', target === 'map');
+      xrayPane.classList.toggle('active', target === 'xray');
+
+      if (A && !prefersReducedMotion) {
+        const activePane = target === 'map' ? mapPane : xrayPane;
+        A.animate(activePane, {
+          opacity: [0, 1],
+          translateY: [8, 0],
+          duration: 280,
+          ease: 'outExpo'
+        });
+        if (target === 'xray') {
+          animateSvgFlows('.draw-flow', 680);
+        } else {
+          animateSvgFlows('.draw-river, .draw-corridor', 720);
+        }
+      }
     });
   });
 
@@ -566,12 +719,14 @@
       el.classList.toggle('active', el.dataset.mapNode === String(nodeId));
     });
     const card = document.getElementById('map-node-detail');
-    card.classList.toggle('wetland', data.theme === 'wetland');
-    document.getElementById('nd-badge').textContent = data.badge;
-    document.getElementById('nd-title').textContent = data.title;
-    document.getElementById('nd-metric').textContent = data.metric;
-    document.getElementById('nd-desc').textContent = data.desc;
-    document.getElementById('nd-source').textContent = data.source;
+    swapWithBlur(card, () => {
+      card.classList.toggle('wetland', data.theme === 'wetland');
+      document.getElementById('nd-badge').textContent = data.badge;
+      document.getElementById('nd-title').textContent = data.title;
+      document.getElementById('nd-metric').textContent = data.metric;
+      document.getElementById('nd-desc').textContent = data.desc;
+      document.getElementById('nd-source').textContent = data.source;
+    });
   }
 
   document.querySelectorAll('[data-map-node]').forEach((el) => {
@@ -586,21 +741,23 @@
       b.classList.toggle('active', b.dataset.actor === actorKey);
     });
     const panel = document.getElementById('actor-inspector');
-    panel.classList.remove('impulsor', 'arbitro', 'bloqueador');
-    panel.classList.add(a.theme);
-    document.getElementById('ai-role').textContent = a.role;
-    document.getElementById('ai-name').textContent = a.name;
-    document.getElementById('ai-interest').textContent = a.interest;
-    document.getElementById('ai-power').textContent = a.power;
-    document.getElementById('ai-position').textContent = a.position;
-    document.getElementById('ai-takeaway').innerHTML = a.takeaway;
+    swapWithBlur(panel, () => {
+      panel.classList.remove('impulsor', 'arbitro', 'bloqueador');
+      panel.classList.add(a.theme);
+      document.getElementById('ai-role').textContent = a.role;
+      document.getElementById('ai-name').textContent = a.name;
+      document.getElementById('ai-interest').textContent = a.interest;
+      document.getElementById('ai-power').textContent = a.power;
+      document.getElementById('ai-position').textContent = a.position;
+      document.getElementById('ai-takeaway').innerHTML = a.takeaway;
+    });
   }
 
   document.querySelectorAll('.actor-bubble').forEach((btn) => {
     btn.addEventListener('click', () => selectActor(btn.dataset.actor));
   });
 
-  // Slide 4: Selector de 3 escenarios
+  // Slide 4: Selector de 3 escenarios (medidores GPU scaleX con spring)
   function selectScenario(key) {
     const s = SCENARIOS[key];
     if (!s) return;
@@ -610,38 +767,53 @@
     const stage = document.getElementById('scenario-stage');
     stage.dataset.theme = s.theme;
 
-    document.getElementById('m-anf-val').textContent = s.anfVal;
-    const anfBar = document.getElementById('m-anf-bar');
-    anfBar.style.width = s.anfW;
-    anfBar.style.backgroundColor = s.anfColor;
-    document.getElementById('m-anf-sub').textContent = s.anfSub;
+    swapWithBlur(stage, () => {
+      document.getElementById('m-anf-val').textContent = s.anfVal;
+      document.getElementById('m-anf-sub').textContent = s.anfSub;
+      document.getElementById('m-fen-val').textContent = s.fenVal;
+      document.getElementById('m-fen-sub').textContent = s.fenSub;
+      document.getElementById('m-soc-val').textContent = s.socVal;
+      document.getElementById('m-soc-sub').textContent = s.socSub;
+      document.getElementById('sb-driver').textContent = s.driver;
+      document.getElementById('sb-decision').textContent = s.decision;
+      document.getElementById('sb-outcome').textContent = s.outcome;
+    });
 
-    document.getElementById('m-fen-val').textContent = s.fenVal;
-    const fenBar = document.getElementById('m-fen-bar');
-    fenBar.style.width = s.fenW;
-    fenBar.style.backgroundColor = s.fenColor;
-    document.getElementById('m-fen-sub').textContent = s.fenSub;
-
-    document.getElementById('m-soc-val').textContent = s.socVal;
-    const socBar = document.getElementById('m-soc-bar');
-    socBar.style.width = s.socW;
-    socBar.style.backgroundColor = s.socColor;
-    document.getElementById('m-soc-sub').textContent = s.socSub;
-
-    document.getElementById('sb-driver').textContent = s.driver;
-    document.getElementById('sb-decision').textContent = s.decision;
-    document.getElementById('sb-outcome').textContent = s.outcome;
+    const bars = [
+      { id: 'm-anf-bar', sc: s.anfScale, col: s.anfColor },
+      { id: 'm-fen-bar', sc: s.fenScale, col: s.fenColor },
+      { id: 'm-soc-bar', sc: s.socScale, col: s.socColor }
+    ];
+    bars.forEach((b) => {
+      const el = document.getElementById(b.id);
+      if (!el) return;
+      el.style.backgroundColor = b.col;
+      if (A && !prefersReducedMotion) {
+        A.animate(el, {
+          scaleX: b.sc,
+          ease: A.spring({ bounce: 0.08, duration: 420 })
+        });
+      } else {
+        el.style.transform = `scaleX(${b.sc})`;
+      }
+    });
   }
 
   document.querySelectorAll('.scen-btn').forEach((btn) => {
     btn.addEventListener('click', () => selectScenario(btn.dataset.scen));
   });
 
-  // Slide 5: Tarjetas Bento clicables
+  // Slide 5: Tarjetas Bento clicables con micro-spring focal
   document.querySelectorAll('[data-bento]').forEach((card) => {
     card.addEventListener('click', () => {
       document.querySelectorAll('[data-bento]').forEach((c) => c.classList.remove('active'));
       card.classList.add('active');
+      if (A && !prefersReducedMotion) {
+        A.animate(card, {
+          scale: [0.985, 1],
+          ease: A.spring({ bounce: 0.12, duration: 340 })
+        });
+      }
     });
   });
 
@@ -652,9 +824,12 @@
     document.querySelectorAll('[data-tl]').forEach((b) => {
       b.classList.toggle('active', Number(b.dataset.tl) === idx);
     });
-    document.getElementById('tl-title').textContent = hit.title;
-    document.getElementById('tl-text').textContent = hit.text;
-    document.getElementById('tl-resp').textContent = hit.resp;
+    const detail = document.getElementById('tl-detail');
+    swapWithBlur(detail, () => {
+      document.getElementById('tl-title').textContent = hit.title;
+      document.getElementById('tl-text').textContent = hit.text;
+      document.getElementById('tl-resp').textContent = hit.resp;
+    });
   }
 
   document.querySelectorAll('[data-tl]').forEach((btn) => {
@@ -668,8 +843,11 @@
     document.querySelectorAll('[data-budget]').forEach((el) => {
       el.classList.toggle('active', Number(el.dataset.budget) === idx);
     });
-    document.getElementById('bs-title').textContent = item.title;
-    document.getElementById('bs-text').textContent = item.text;
+    const box = document.querySelector('.budget-source-box');
+    swapWithBlur(box, () => {
+      document.getElementById('bs-title').textContent = item.title;
+      document.getElementById('bs-text').textContent = item.text;
+    });
   }
 
   document.querySelectorAll('[data-budget]').forEach((el) => {
@@ -682,10 +860,13 @@
     document.querySelectorAll('[data-risk]').forEach((b) => {
       b.classList.toggle('active', b.dataset.risk === key);
     });
-    document.getElementById('rd-title').textContent = r.title;
-    document.getElementById('rd-pill').textContent = r.pill;
-    document.getElementById('rd-body').textContent = r.body;
-    document.getElementById('rd-mit').innerHTML = r.mit;
+    const detail = document.getElementById('risk-detail');
+    swapWithBlur(detail, () => {
+      document.getElementById('rd-title').textContent = r.title;
+      document.getElementById('rd-pill').textContent = r.pill;
+      document.getElementById('rd-body').textContent = r.body;
+      document.getElementById('rd-mit').innerHTML = r.mit;
+    });
   }
 
   document.querySelectorAll('[data-risk]').forEach((btn) => {
@@ -693,7 +874,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. BOTONES HUD, MODAL Y ATAJOS DE TECLADO GLOBALES
+     6. BOTONES HUD, MODAL Y ATAJOS DE TECLADO GLOBALES
      ------------------------------------------------------------------------ */
 
   document.getElementById('btn-prev').addEventListener('click', () => deck.prev());
@@ -744,13 +925,17 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. ARRANQUE DEL DECK
+     7. ARRANQUE DEL DECK
      ------------------------------------------------------------------------ */
 
   deck.initialize().then(() => {
-    updateHudAndNotes(deck.getIndices().h);
+    const startIdx = deck.getIndices().h;
+    updateHudAndNotes(startIdx);
+    runSlideChoreography(startIdx);
+
     deck.on('slidechanged', (event) => {
       updateHudAndNotes(event.indexh);
+      runSlideChoreography(event.indexh);
     });
   });
 })();
