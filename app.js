@@ -326,8 +326,8 @@
       window: '6:00 – 7:10 (70 s)',
       bullets: [
         'Ataque la pregunta más difícil del jurado: ¿qué pasa cuando cambien los alcaldes en enero de 2027?',
-        'Explique los 3 candados superiores: PDM vinculante + filtro sanitario único de EPS Grau bajo OTASS (que no depende del alcalde distrital) + control concurrente de Contraloría.',
-        'Haga clic en los hitos «Dic 2026», «120 días 2027» y «2029–2031» para mostrar una interoperabilidad digital realista en dos fases.'
+        'Explique los 3 candados: primero, el PDM vinculante y el filtro sanitario único de EPS Grau bajo tutela nacional del OTASS (que no depende de ningún alcalde distrital); segundo, el Control Concurrente de Contraloría auditando licencias y la directiva de 2023.',
+        'Cierre con el Candado 3: interoperabilidad realista en 2 fases digitales (protocolo estatal primero, ventanilla única después) y mesa vecinal permanente con la Defensoría del Pueblo.'
       ],
       cue: null
     },
@@ -782,25 +782,6 @@
         });
       }
     });
-  });
-
-  // Slide 6: Línea de tiempo (5 hitos)
-  function selectTimeline(idx) {
-    const hit = TIMELINE_HITS[idx];
-    if (!hit) return;
-    document.querySelectorAll('[data-tl]').forEach((b) => {
-      b.classList.toggle('active', Number(b.dataset.tl) === idx);
-    });
-    const detail = document.getElementById('tl-detail');
-    swapWithBlur(detail, () => {
-      document.getElementById('tl-title').textContent = hit.title;
-      document.getElementById('tl-text').textContent = hit.text;
-      document.getElementById('tl-resp').textContent = hit.resp;
-    });
-  }
-
-  document.querySelectorAll('[data-tl]').forEach((btn) => {
-    btn.addEventListener('click', () => selectTimeline(Number(btn.dataset.tl)));
   });
 
   // Slide 7: 5 riesgos críticos
