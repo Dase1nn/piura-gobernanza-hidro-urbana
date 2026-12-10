@@ -236,29 +236,6 @@
     }
   ];
 
-  const BUDGET_ITEMS = [
-    {
-      title: 'S/ 0 de carga a la caja concursal de EPS Grau · Rubro 1 (29.1 %)',
-      text: 'Preinversión y enlaces de última milla (S/ 1.15 M): financiado con aportes de saneamiento, Obras por Impuestos y transferencias MVCS/OTASS. Pozos privados (S/ 0.85–1.4 M) los paga cada inmobiliaria.'
-    },
-    {
-      title: 'S/ 0 de carga a la caja concursal de EPS Grau · Rubro 2 (22.8 %)',
-      text: 'Micromedición focalizada y catastro comercial (S/ 0.90 M): financiado mediante transferencias OTASS y MVCS junto con reservas autorizadas por SUNASS, iniciando en proyectos nuevos y grandes usuarios.'
-    },
-    {
-      title: 'S/ 0 de carga a la caja concursal de EPS Grau · Rubro 3 (21.5 %)',
-      text: 'Mapa de cuencas, red base del acuífero y estudios de riesgo (S/ 0.85 M): financiado con presupuesto MPP, fondo preventivo de SUNASS (>S/ 32.2 M disponibles) y cooperación técnica.'
-    },
-    {
-      title: 'S/ 0 de carga a la caja concursal de EPS Grau · Rubro 4 (16.5 %)',
-      text: 'Catastro de pozos, auditoría 2023 y protocolo digital estatal (S/ 0.65 M): financiado con presupuesto MPP y asistencia técnica directa del OTASS y la ANA.'
-    },
-    {
-      title: 'S/ 0 de carga a la caja concursal de EPS Grau · Rubro 5 (10.1 %)',
-      text: 'Gobernanza, soporte legal registral y mesa vecinal (S/ 0.40 M): financiado con recursos ordinarios MPP y articulación con Defensoría del Pueblo y Contraloría.'
-    }
-  ];
-
   const RISKS_DATA = {
     R1: {
       title: 'R1 · Judicialización o denuncia ante INDECOPI',
@@ -358,9 +335,9 @@
       speaker: 'Expositor 2',
       window: '7:10 – 8:15 (65 s)',
       bullets: [
-        'Muestre la barra apilada de S/ 3.95 millones y aclare qué compra y qué NO compra: es un presupuesto honesto de gestión, catastro, medición focalizada y última milla.',
-        'Enfatice la caja verde: S/ 0 a la caja concursal de EPS Grau; el pozo privado lo paga la inmobiliaria y las obras troncales las financia el MVCS.',
-        'Haga clic en R4 y R5 en la matriz de riesgos para demostrar prevención frente al cambio municipal y frente a los retrasos de Invierte.pe.'
+        'Recorra el semáforo de 5 dimensiones: cuatro están en verde porque la propuesta respeta las competencias legales vigentes, no carga la caja concursal de EPS Grau y prioriza servicio antes de medición.',
+        'Señale la dimensión Política en ámbar: requiere vigilancia activa por la transición municipal de 2027 y el riesgo de arbitraje en Castilla y Veintiséis de Octubre.',
+        'Haga clic en R4 y R5 en la matriz inferior para mostrar la prevención concreta frente al cambio de autoridades y frente a posibles demoras de Invierte.pe (si el jurado pregunta por el detalle de costos, pulse Q y tecla 3).'
       ],
       cue: null
     },
@@ -501,16 +478,6 @@
       }
     } else if (num === 6) {
       animateSvgFlows('.draw-lock-arrow', 540);
-    } else if (num === 7) {
-      const segs = sec.querySelectorAll('.sb-seg');
-      if (segs.length) {
-        tl.add(segs, {
-          scaleX: [0.04, 1],
-          opacity: [0.4, 1],
-          duration: 460,
-          delay: A.stagger(48, { from: 'first', ease: 'outQuad' })
-        }, 140);
-      }
     } else if (num === 8) {
       // Barras GPU scaleX en Nivel A y Nivel B
       const fills = sec.querySelectorAll('.ind-bar-fill');
@@ -836,24 +803,7 @@
     btn.addEventListener('click', () => selectTimeline(Number(btn.dataset.tl)));
   });
 
-  // Slide 7: Presupuesto apilado y 5 riesgos
-  function selectBudget(idx) {
-    const item = BUDGET_ITEMS[idx];
-    if (!item) return;
-    document.querySelectorAll('[data-budget]').forEach((el) => {
-      el.classList.toggle('active', Number(el.dataset.budget) === idx);
-    });
-    const box = document.querySelector('.budget-source-box');
-    swapWithBlur(box, () => {
-      document.getElementById('bs-title').textContent = item.title;
-      document.getElementById('bs-text').textContent = item.text;
-    });
-  }
-
-  document.querySelectorAll('[data-budget]').forEach((el) => {
-    el.addEventListener('click', () => selectBudget(Number(el.dataset.budget)));
-  });
-
+  // Slide 7: 5 riesgos críticos
   function selectRisk(key) {
     const r = RISKS_DATA[key];
     if (!r) return;

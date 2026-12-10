@@ -1352,192 +1352,96 @@ button:focus-visible,
 }
 
 /* ==========================================================================
-   SLIDE 7 · VIABILIDAD, PRESUPUESTO Y 5 RIESGOS (DOS COLUMNAS ABIERTAS)
+   SLIDE 7 · SEMÁFORO DE FACTIBILIDAD MULTIDIMENSIONAL Y 5 RIESGOS CRÍTICOS
    ========================================================================== */
 
-.s7-grid {
-  display: grid;
-  grid-template-columns: 1.06fr 1fr;
-  gap: 0;
+.s7-full {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
   flex: 1;
   min-height: 0;
 }
 
-.budget-panel {
-  padding-right: 32px;
-  border-right: 1px solid var(--rule);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.bp-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 10px;
-}
-
-.bp-total {
-  font-family: var(--font-mono);
-  font-size: 36px;
-  font-weight: 700;
-  color: var(--aquifer);
-  letter-spacing: -0.02em;
-}
-
 .bp-lbl {
-  font-size: 11.8px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--slate);
-}
-
-.stacked-bar {
-  height: 36px;
-  overflow: hidden;
-  display: flex;
-  gap: 2px;
-  margin-bottom: 16px;
-}
-
-.sb-seg {
-  height: 100%;
-  border: none;
-  cursor: pointer;
-  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform-origin: left center;
-  transition: filter 160ms var(--ease-out), transform 140ms var(--ease-out);
-}
-
-.sb-seg.active { filter: brightness(1.12); }
-
-.sb-seg.s1 { background: #0F3D5E; width: 29.1%; }
-.sb-seg.s2 { background: #0E7490; width: 22.8%; }
-.sb-seg.s3 { background: #2D6A4F; width: 21.5%; }
-.sb-seg.s4 { background: #3B6E8C; width: 16.5%; }
-.sb-seg.s5 { background: #64748B; width: 10.1%; }
-
-.budget-rows {
-  display: flex;
-  flex-direction: column;
-}
-
-.budget-row {
-  display: grid;
-  grid-template-columns: 10px 1fr auto;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 8px;
-  border-bottom: 1px solid var(--rule);
-  cursor: pointer;
-  font-size: 14.2px;
-  transition: background-color 160ms var(--ease-out);
-}
-
-.budget-row:last-child { border-bottom: none; }
-
-.budget-row.active {
-  background: var(--aquifer-tint);
-  font-weight: 600;
-}
-
-.budget-row .br-dot {
-  width: 9px;
-  height: 9px;
-}
-
-.budget-row .br-amt {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--aquifer);
-  font-size: 14px;
-}
-
-.budget-source-box {
-  background: var(--wetland-tint);
-  border-top: 2px solid var(--wetland);
-  padding: 14px 16px;
-  margin-top: 12px;
-  transition: filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
-}
-
-.budget-source-box strong {
-  display: block;
-  font-size: 14px;
-  color: var(--wetland);
-  margin-bottom: 4px;
-}
-
-.budget-source-box span {
-  font-size: 13.4px;
-  color: var(--ink);
-  line-height: 1.44;
-}
-
-.risk-panel {
-  padding-left: 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate);
 }
 
 .dims-strip {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  border-top: 1px solid var(--rule);
+  border-top: 2px solid var(--aquifer);
   border-bottom: 1px solid var(--rule);
-  margin-bottom: 18px;
 }
 
 .dim-chip {
-  padding: 10px 4px;
-  text-align: center;
+  padding: 16px 16px 18px 16px;
+  text-align: left;
   border-right: 1px solid var(--rule);
 }
 
-.dim-chip:last-child { border-right: none; }
+.dim-chip:first-child { padding-left: 0; }
+.dim-chip:last-child { border-right: none; padding-right: 0; }
+
+.dc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
 
 .dim-chip .dc-dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--wetland);
-  display: inline-block;
-  margin-bottom: 4px;
+  flex-shrink: 0;
 }
 
 .dim-chip.warn .dc-dot { background: #C27803; }
 
 .dim-chip span {
-  display: block;
-  font-size: 12.5px;
+  font-family: var(--font-serif);
+  font-size: 19px;
   font-weight: 700;
+  color: var(--aquifer);
+}
+
+.dim-chip.warn span { color: #92400E; }
+
+.dim-chip p {
+  font-size: 13.8px;
+  line-height: 1.44;
   color: var(--ink);
 }
 
-.risk-tabs {
+.risk-panel {
+  flex: 1;
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.risk-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   border-bottom: 1px solid var(--rule);
-  margin-bottom: 20px;
 }
 
 .risk-tab {
-  flex: 1;
   border: none;
   border-bottom: 3px solid transparent;
   background: transparent;
-  padding: 10px 6px 12px 6px;
+  padding: 11px 10px 13px 10px;
   margin-bottom: -1px;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--slate);
   cursor: pointer;
@@ -1556,49 +1460,47 @@ button:focus-visible,
 
 .risk-detail {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 22px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 32px;
+  align-items: center;
   transition: filter 170ms var(--ease-out), opacity 170ms var(--ease-out);
 }
 
 .rd-head {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
+  flex-direction: column;
+  gap: 6px;
   margin-bottom: 10px;
 }
 
 .rd-title {
   font-family: var(--font-serif);
-  font-size: 23px;
+  font-size: 25px;
   font-weight: 700;
   color: var(--aquifer);
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 .rd-pill {
   font-family: var(--font-mono);
-  font-size: 11.8px;
+  font-size: 12.2px;
   font-weight: 700;
   color: var(--alert);
-  white-space: nowrap;
 }
 
 .rd-body {
-  font-size: 15.8px;
-  line-height: 1.52;
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--ink);
 }
 
 .rd-mit {
-  padding: 15px 16px;
+  padding: 18px 20px;
   background: var(--wetland-tint);
-  border-top: 2px solid var(--wetland);
-  font-size: 15px;
-  line-height: 1.48;
+  border-top: 3px solid var(--wetland);
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--ink);
 }
 
