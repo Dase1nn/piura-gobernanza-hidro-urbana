@@ -271,6 +271,15 @@
 
   /* Notas de presentador para 2 expositores (suma exacta = 10:00) */
   const PRESENTER_NOTES = {
+    0: {
+      speaker: 'Grupo 5',
+      window: 'Portada',
+      bullets: [
+        'Presentación institucional del Grupo 5 ante la Municipalidad Provincial de Piura.',
+        'Pulse → o Space para iniciar el Bloque 1 con el Resumen Ejecutivo.'
+      ],
+      cue: null
+    },
     1: {
       speaker: 'Expositor 1',
       window: '0:00 – 1:05 (65 s)',
@@ -411,7 +420,7 @@
     const sec = sections[slideIndex];
     if (!sec || !A || prefersReducedMotion) return;
 
-    const num = slideIndex + 1;
+    const num = Number(sec.dataset.slide ?? slideIndex);
     const animItems = sec.querySelectorAll('.anim-item');
 
     const tl = A.createTimeline({
@@ -555,17 +564,19 @@
   const qaOverlay = document.getElementById('qa-overlay');
 
   function updateHudAndNotes(slideIndex) {
+    const sections = document.querySelectorAll('.reveal .slides > section');
+    const total = sections.length;
     const num = slideIndex + 1;
-    const total = 9;
-    const section = document.querySelectorAll('.reveal .slides > section')[slideIndex];
+    const section = sections[slideIndex];
+    const slideId = section ? Number(section.dataset.slide ?? slideIndex) : slideIndex;
     const block = section ? section.dataset.block : 'Bloque 1 · Diagnóstico';
     const speaker = section ? section.dataset.speaker : 'Expositor 1';
 
-    hudNum.textContent = `${String(num).padStart(2, '0')} / 0${total}`;
+    hudNum.textContent = `${String(num).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
     hudBlock.textContent = `${block} · ${speaker}`;
     hudFill.style.transform = `scaleX(${(num / total).toFixed(4)})`;
 
-    const note = PRESENTER_NOTES[num];
+    const note = PRESENTER_NOTES[slideId];
     if (note) {
       notesSpeaker.textContent = note.speaker;
       notesWindow.textContent = note.window;
